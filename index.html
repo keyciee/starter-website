@@ -3,562 +3,904 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Kelvin Charles Cancio</title>
+  <title>Kelvin Charles Cancio &mdash; Information Technology &amp; Cybersecurity</title>
+  <meta name="description" content="Personal website of Kelvin Charles Cancio — 3rd-year IT student, 5x ITS certified, and aspiring cybersecurity analyst."/>
+  
+  <!-- Clean, warm humanist typography inspired by bespoke engineering sites -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     :root {
-      --navy:       #0B1629;
-      --navy-mid:   #112040;
-      --navy-light: #1C3260;
-      --gold:       #C9A84C;
-      --gold-light: #E2C47A;
-      --gold-pale:  #F5EDD8;
-      --cream:      #FAF7F2;
-      --text:       #1A1A2E;
-      --muted:      #6B7280;
-      --line:       rgba(201,168,76,0.25);
+      /* Tania Rascia-inspired warm, organic, tactile palette */
+      --bg-page: #FBF8F3;         /* Warm natural parchment / paper */
+      --bg-card: #FFFFFF;         /* Clean white surface */
+      --bg-subtle: #F3ECE0;       /* Muted warm sand */
+      --text-main: #1F1C18;       /* Deep warm ink */
+      --text-muted: #57524A;      /* Warm charcoal / slate */
+      --text-dim: #847C72;        /* Soft stone */
+      --line: #E8E0D2;            /* Organic paper border */
+      --line-strong: #D5C9B5;     /* Defined edge */
+      --accent: #B45309;          /* Warm terracotta / amber */
+      --accent-hover: #92400E;
+      --accent-soft: rgba(180, 83, 9, 0.08);
+      --green-status: #047857;
+      --green-soft: #ECFDF5;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-serif: 'Newsreader', Garamond, Georgia, serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --max-width: 760px;         /* Intimate, readable essay/portfolio width */
     }
 
-    html, body {
-      height: 100%;
-      background: var(--cream);
-      color: var(--text);
-      font-family: 'DM Sans', sans-serif;
-      font-weight: 300;
-      overflow-x: hidden;
-      cursor: none;
+    html {
+      scroll-behavior: smooth;
     }
 
-    /* Custom cursor */
-    .cursor {
-      width: 8px; height: 8px;
-      background: var(--gold);
-      border-radius: 50%;
-      position: fixed; top: 0; left: 0;
-      pointer-events: none; z-index: 9999;
-      transition: transform 0.08s ease;
-    }
-    .cursor-ring {
-      width: 30px; height: 30px;
-      border: 1px solid var(--gold);
-      border-radius: 50%;
-      position: fixed; top: 0; left: 0;
-      pointer-events: none; z-index: 9998;
-      opacity: 0.5;
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      font-size: 15.5px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      padding: 0 20px 80px;
     }
 
-    /* Diagonal gold accent — background decoration */
-    body::before {
-      content: '';
-      position: fixed;
-      top: -10%; right: -5%;
-      width: 55%;
-      height: 130%;
-      background: var(--navy);
-      clip-path: polygon(20% 0%, 100% 0%, 100% 100%, 0% 100%);
-      z-index: 0;
-    }
-    /* Subtle gold line on the diagonal */
-    body::after {
-      content: '';
-      position: fixed;
-      top: -10%; right: calc(35% - 1px);
-      width: 1px;
-      height: 130%;
-      background: linear-gradient(to bottom, transparent, var(--gold) 30%, var(--gold) 70%, transparent);
-      opacity: 0.5;
-      z-index: 1;
-      transform: skewX(-8deg);
+    /* Layout Wrapper */
+    .wrapper {
+      max-width: var(--max-width);
+      margin: 0 auto;
     }
 
-    /* Layout */
-    .page {
-      position: relative; z-index: 2;
-      min-height: 100vh;
-      display: grid;
-      grid-template-rows: auto 1fr auto;
-      padding: 0 clamp(32px, 6vw, 90px);
-    }
-
-    /* Header */
+    /* Navigation */
     header {
+      padding: 44px 0 56px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 50px;
+    }
+
+    .nav-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 32px 0;
-      animation: fadeDown 0.9s ease both;
+      flex-wrap: wrap;
+      gap: 20px;
     }
 
-    .logo {
-      font-family: 'Cormorant Garamond', serif;
-      font-weight: 600;
-      font-size: 1.4rem;
-      letter-spacing: 0.08em;
-      color: var(--text);
+    .site-title {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text-main);
+      text-decoration: none;
     }
-    .logo em {
-      font-style: normal;
-      color: var(--gold);
+
+    .site-title:hover {
+      color: var(--accent);
     }
 
     nav {
       display: flex;
       align-items: center;
-      gap: 32px;
-    }
-    nav a {
-      font-size: 0.72rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--muted);
-      text-decoration: none;
-      transition: color 0.2s;
-      cursor: none;
-    }
-    nav a:hover { color: var(--gold); }
-
-    .nav-cta {
-      font-size: 0.72rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      padding: 9px 22px;
-      border: 1px solid var(--gold);
-      color: var(--gold) !important;
-      border-radius: 2px;
-      transition: background 0.2s, color 0.2s !important;
-    }
-    .nav-cta:hover {
-      background: var(--gold) !important;
-      color: var(--navy) !important;
-    }
-
-    /* Hero */
-    .hero {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 60px;
-      align-items: center;
-      padding: 40px 0 60px;
-    }
-
-    /* Left column */
-    .hero-left { animation: fadeUp 0.9s 0.2s ease both; }
-
-    .eyebrow {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 28px;
-    }
-    .eyebrow-line {
-      width: 40px; height: 1px;
-      background: var(--gold);
-    }
-    .eyebrow-text {
-      font-size: 0.68rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--gold);
-      font-weight: 500;
-    }
-
-    .headline {
-      font-family: 'Cormorant Garamond', serif;
-      font-weight: 600;
-      font-size: clamp(3rem, 5.5vw, 5rem);
-      line-height: 1.05;
-      letter-spacing: -0.01em;
-      color: var(--text);
-      margin-bottom: 28px;
-    }
-    .headline .accent {
-      color: var(--gold);
-      display: block;
-    }
-
-    .desc {
-      font-size: 0.95rem;
-      line-height: 1.9;
-      color: var(--muted);
-      max-width: 440px;
-      margin-bottom: 44px;
-      font-weight: 300;
-    }
-    .desc strong {
-      color: var(--text);
-      font-weight: 500;
-    }
-
-    /* CTA row */
-    .cta-row {
-      display: flex;
-      gap: 14px;
+      gap: 22px;
       flex-wrap: wrap;
     }
-    .btn {
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.72rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      padding: 14px 30px;
-      border-radius: 2px;
-      cursor: none;
+
+    nav a {
+      color: var(--text-muted);
       text-decoration: none;
-      display: inline-block;
-      transition: all 0.25s;
+      font-size: 14px;
       font-weight: 500;
-    }
-    .btn-primary {
-      background: var(--navy);
-      color: var(--gold-light);
-      border: 1px solid var(--navy);
-    }
-    .btn-primary:hover {
-      background: var(--navy-light);
-      border-color: var(--gold);
-    }
-    .btn-ghost {
-      background: transparent;
-      color: var(--text);
-      border: 1px solid rgba(0,0,0,0.15);
-    }
-    .btn-ghost:hover {
-      border-color: var(--gold);
-      color: var(--gold);
+      transition: color 0.15s ease;
     }
 
-    /* Divider line with ornament */
-    .ornament {
-      display: flex;
+    nav a:hover {
+      color: var(--text-main);
+    }
+
+    /* Hero / Intro */
+    .intro {
+      margin-bottom: 56px;
+    }
+
+    .status-indicator {
+      display: inline-flex;
       align-items: center;
-      gap: 12px;
-      margin: 44px 0 28px;
-    }
-    .ornament-line { flex: 1; height: 1px; background: var(--line); }
-    .ornament-diamond {
-      width: 6px; height: 6px;
-      background: var(--gold);
-      transform: rotate(45deg);
-    }
-
-    /* Tags */
-    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
-    .tag {
-      font-size: 0.65rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      padding: 6px 14px;
-      border: 1px solid rgba(0,0,0,0.1);
-      color: var(--muted);
-      border-radius: 1px;
-      transition: all 0.2s;
-      cursor: default;
-    }
-    .tag:hover {
-      border-color: var(--gold);
-      color: var(--gold);
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--green-status);
+      background: var(--green-soft);
+      border: 1px solid rgba(4, 120, 87, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 22px;
     }
 
-    /* Right column — navy panel */
-    .hero-right {
-      background: var(--navy);
-      border-radius: 4px;
-      padding: 48px 40px;
-      position: relative;
-      overflow: hidden;
-      animation: fadeUp 0.9s 0.4s ease both;
-    }
-    /* Gold corner accent */
-    .hero-right::before {
-      content: '';
-      position: absolute;
-      top: 0; right: 0;
-      width: 80px; height: 80px;
-      border-top: 2px solid var(--gold);
-      border-right: 2px solid var(--gold);
-      border-radius: 0 4px 0 0;
-    }
-    .hero-right::after {
-      content: '';
-      position: absolute;
-      bottom: 0; left: 0;
-      width: 80px; height: 80px;
-      border-bottom: 2px solid var(--gold);
-      border-left: 2px solid var(--gold);
-      border-radius: 0 0 0 4px;
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--green-status);
+      border-radius: 50%;
     }
 
-    .panel-label {
-      font-size: 0.62rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: rgba(201,168,76,0.6);
-      margin-bottom: 32px;
+    .intro-heading {
+      font-family: var(--font-serif);
+      font-size: clamp(34px, 5.5vw, 44px);
       font-weight: 500;
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+      color: var(--text-main);
+      margin-bottom: 20px;
     }
 
-    /* Status item */
-    .status-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 16px;
-      margin-bottom: 28px;
-      padding-bottom: 28px;
-      border-bottom: 1px solid rgba(255,255,255,0.06);
+    .intro-text {
+      font-size: 17px;
+      color: var(--text-muted);
+      line-height: 1.75;
+      margin-bottom: 24px;
     }
-    .status-item:last-child {
-      border-bottom: none;
-      margin-bottom: 0;
-      padding-bottom: 0;
+
+    .intro-text strong {
+      color: var(--text-main);
+      font-weight: 600;
     }
-    .status-icon {
-      width: 36px; height: 36px;
-      border: 1px solid rgba(201,168,76,0.3);
-      border-radius: 2px;
+
+    .intro-links {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+      gap: 18px;
       font-size: 14px;
     }
-    .status-info { flex: 1; }
-    .status-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1rem;
-      font-weight: 600;
-      color: var(--gold-light);
-      margin-bottom: 4px;
-      letter-spacing: 0.02em;
-    }
-    .status-sub {
-      font-size: 0.72rem;
-      color: rgba(255,255,255,0.35);
-      letter-spacing: 0.04em;
-      line-height: 1.6;
-    }
-    .status-badge {
-      font-size: 0.6rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      padding: 3px 9px;
-      border-radius: 1px;
-      font-weight: 500;
-      flex-shrink: 0;
-    }
-    .badge-active  { background: rgba(201,168,76,0.15); color: var(--gold); border: 1px solid rgba(201,168,76,0.3); }
-    .badge-loading { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.35); border: 1px solid rgba(255,255,255,0.1); }
-    .badge-soon    { background: rgba(100,160,255,0.1); color: #7eb5ff; border: 1px solid rgba(100,160,255,0.2); }
 
-    /* Availability strip */
-    .avail-strip {
-      margin-top: 32px;
-      padding: 16px 18px;
-      background: rgba(201,168,76,0.06);
-      border: 1px solid rgba(201,168,76,0.2);
-      border-radius: 2px;
+    .intro-links a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 1px solid rgba(180, 83, 9, 0.3);
+      padding-bottom: 1px;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .intro-links a:hover {
+      color: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .intro-links span.divider {
+      color: var(--text-dim);
+    }
+
+    /* Content Sections */
+    section {
+      margin-bottom: 56px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 12px;
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--text-main);
+      letter-spacing: -0.01em;
+    }
+
+    .section-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    /* Credentials & Certifications List */
+    .cert-item {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 18px;
+      transition: background 0.15s ease;
     }
-    .avail-dot {
-      width: 7px; height: 7px;
-      background: #4ade80;
-      border-radius: 50%;
-      flex-shrink: 0;
-      animation: pulse 2s ease-in-out infinite;
-    }
-    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.35} }
-    .avail-text { font-size: 0.72rem; color: rgba(255,255,255,0.5); letter-spacing: 0.05em; }
-    .avail-text strong { color: var(--gold-light); font-weight: 500; }
 
-    /* Footer */
-    footer {
-      position: relative; z-index: 2;
-      border-top: 1px solid rgba(0,0,0,0.08);
-      padding: 24px 0;
+    .cert-item:first-of-type {
+      padding-top: 0;
+    }
+
+    .cert-item:last-of-type {
+      border-bottom: none;
+    }
+
+    .cert-badge-img {
+      width: 58px;
+      height: 58px;
+      object-fit: contain;
+      flex-shrink: 0;
+      filter: drop-shadow(0 2px 5px rgba(0,0,0,0.06));
+      transition: transform 0.2s ease;
+    }
+
+    .cert-item:hover .cert-badge-img {
+      transform: scale(1.06);
+    }
+
+    .cert-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .cert-name {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 3px;
+    }
+
+    .cert-scope {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .cert-verify-link {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(180, 83, 9, 0.2);
+      padding: 4px 10px;
+      border-radius: 4px;
+      white-space: nowrap;
+      text-decoration: none;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .cert-verify-link:hover {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+
+    /* HTB CJCA Callout with real graphic */
+    .htb-callout {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-left: 3px solid #10b981;
+      padding: 20px 22px;
+      border-radius: 6px;
+      margin-top: 24px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .htb-img {
+      width: 80px;
+      height: 80px;
+      border-radius: 8px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid var(--line);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    .htb-content {
+      flex: 1;
+    }
+
+    .htb-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #047857;
+      background: #ECFDF5;
+      border: 1px solid rgba(4, 120, 87, 0.2);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 600;
+      display: inline-block;
+      margin-bottom: 6px;
+    }
+
+    .htb-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .htb-desc {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* Labs & Projects */
+    .lab-entry {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .lab-entry:hover {
+      border-color: var(--line-strong);
+      transform: translateY(-1px);
+    }
+
+    .lab-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .lab-title {
+      font-size: 16.5px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .lab-status-tag {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-dim);
+    }
+
+    .lab-desc {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      line-height: 1.65;
+      margin-bottom: 14px;
+    }
+
+    .lab-footer {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 12px;
-      animation: fadeUp 0.9s 0.8s ease both;
+      padding-top: 12px;
+      border-top: 1px solid rgba(0, 0, 0, 0.05);
     }
-    .footer-copy {
-      font-size: 0.68rem;
-      color: var(--muted);
-      letter-spacing: 0.06em;
-    }
-    .footer-links { display: flex; gap: 24px; }
-    .footer-links a {
-      font-size: 0.68rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--muted);
-      text-decoration: none;
-      cursor: none;
-      transition: color 0.2s;
-    }
-    .footer-links a:hover { color: var(--gold); }
 
-    /* Thin gold rule above footer */
-    .footer-rule {
+    .lab-chips {
       display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 0;
+      flex-wrap: wrap;
+      gap: 6px;
     }
 
-    /* Animations */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to   { opacity: 1; transform: translateY(0); }
+    .lab-chip {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      background: var(--bg-page);
+      border: 1px solid var(--line);
+      padding: 2px 7px;
+      border-radius: 3px;
     }
-    @keyframes fadeDown {
-      from { opacity: 0; transform: translateY(-14px); }
-      to   { opacity: 1; transform: translateY(0); }
+
+    .lab-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .lab-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Skills Grid */
+    .skills-columns {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+
+    .skill-col-heading {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-main);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .skill-items {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .skill-items li {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* Education Box */
+    .edu-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .edu-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .edu-year {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--text-dim);
+    }
+
+    .edu-details {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* Contact / Reach Out */
+    .contact-box {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 28px;
+    }
+
+    .contact-box h3 {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 500;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    .contact-box p {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      line-height: 1.65;
+    }
+
+    .contact-action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-mail {
+      background: var(--text-main);
+      color: var(--bg-page);
+      border: 1px solid var(--text-main);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 9px 18px;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: background 0.15s ease;
+    }
+
+    .btn-mail:hover {
+      background: #38342f;
+    }
+
+    .btn-copy {
+      background: transparent;
+      color: var(--text-main);
+      border: 1px solid var(--line-strong);
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 9px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: var(--font-body);
+      transition: all 0.15s ease;
+    }
+
+    .btn-copy:hover {
+      border-color: var(--text-main);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--line);
+      padding-top: 32px;
+      margin-top: 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--text-dim);
+    }
+
+    .footer-nav {
+      display: flex;
+      gap: 18px;
+    }
+
+    .footer-nav a {
+      color: var(--text-dim);
+      text-decoration: none;
+    }
+
+    .footer-nav a:hover {
+      color: var(--text-main);
     }
 
     /* Responsive */
-    @media (max-width: 860px) {
-      .hero { grid-template-columns: 1fr; gap: 40px; }
-      body::before { width: 100%; clip-path: none; top: auto; bottom: 0; height: 40%; opacity: 0.4; }
-      body::after { display: none; }
-      nav a:not(.nav-cta) { display: none; }
+    @media (max-width: 600px) {
+      .cert-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+      .cert-verify-link {
+        align-self: flex-start;
+      }
+      .htb-callout {
+        flex-direction: column;
+        align-items: flex-start;
+      }
     }
   </style>
 </head>
 <body>
 
-  <div class="cursor" id="cursor"></div>
-  <div class="cursor-ring" id="cursorRing"></div>
-
-  <div class="page">
-
+  <div class="wrapper">
     <!-- Header -->
     <header>
-      <div class="logo">Kelvin Charles <em>Cancio</em></div>
-      <nav>
-        <a href="#">About</a>
-        <a href="#">Skills</a>
-        <a href="#">Projects</a>
-        <a href="https://www.linkedin.com/in/kelvin-charles-cancio-810674388" class="nav-cta">Contact</a>
-      </nav>
+      <div class="nav-bar">
+        <a href="#" class="site-title">Kelvin Charles Cancio</a>
+        <nav>
+          <a href="#about">About</a>
+          <a href="#credentials">Credentials</a>
+          <a href="#labs">Labs &amp; Projects</a>
+          <a href="#skills">Skills</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
     </header>
 
-    <!-- Hero -->
-    <main class="hero">
-
-      <!-- Left -->
-      <div class="hero-left">
-        <div class="eyebrow">
-          <span class="eyebrow-line"></span>
-          <span class="eyebrow-text">Information Technology Student</span>
-        </div>
-
-        <h1 class="headline">
-          Kelvin Charles<br/>
-          <span class="accent">Cancio.</span>
+    <main>
+      <!-- About / Intro -->
+      <section id="about" class="intro">
+        <h1 class="intro-heading">
+          Information Technology student focused on defensive security, network infrastructure, and threat analysis.
         </h1>
 
-        <p class="desc">
-          <strong>The future of Cybersecurity</strong> — developing solutions that are precise, resilient, and designed to stay ahead of every threat. The full portfolio is on its way — built with purpose, worth every second of the wait.
+        <p class="intro-text">
+          Hi, I'm Kelvin. I am a 3rd-year <strong>Information Technology undergraduate</strong> preparing for an early-career path in security operations (SOC) and defensive cyber analysis. Rather than relying on generic claims, I focus on practical competence: I hold <strong>5 verified ITS certifications</strong> hosted on Credly and actively log hands-on lab time through the <strong>Hack The Box CJCA path</strong>.
         </p>
 
-        <div class="cta-row">
-          <a href="mailto:canciokelvincharles@gmail.com" class="btn btn-primary">Get In Touch</a>
-          <a href="https://www.linkedin.com/in/kelvin-charles-cancio-810674388" class="btn btn-ghost">View LinkedIn ↗</a>
+        <div class="intro-links">
+          <a href="https://www.credly.com/users/kelvin-charles-cancio/badges/credly" target="_blank" rel="noopener noreferrer">Credly Badges &rarr;</a>
+          <span class="divider">&bull;</span>
+          <a href="https://www.linkedin.com/in/kelvin-charles-cancio-810674388" target="_blank" rel="noopener noreferrer">LinkedIn &rarr;</a>
+          <span class="divider">&bull;</span>
+          <a href="https://github.com/keyciee" target="_blank" rel="noopener noreferrer">GitHub &rarr;</a>
+          <span class="divider">&bull;</span>
+          <span style="font-family: var(--font-mono); font-size: 13.5px; color: var(--text-muted);">canciokelvincharles@gmail.com</span>
+        </div>
+      </section>
+
+      <!-- Verified Credentials -->
+      <section id="credentials">
+        <div class="section-head">
+          <h2 class="section-title">Verified Credentials</h2>
+          <span class="section-meta">Certiport / Pearson VUE</span>
         </div>
 
-        <div class="ornament">
-          <span class="ornament-line"></span>
-          <span class="ornament-diamond"></span>
-          <span class="ornament-line"></span>
-        </div>
+        <p style="font-size: 14.5px; color: var(--text-muted); margin-bottom: 24px;">
+          I have completed five Level 1 Information Technology Specialist (ITS) certifications, confirming foundational competence across core infrastructure and security domains. Each credential is independently verifiable via Credly:
+        </p>
 
-        <div class="tags">
-          <span class="tag">Network Security</span>
-          <span class="tag">Cloud Computing</span>
-          <span class="tag">Threat Analysis</span>
-          <span class="tag">IT Infrastructure</span>
-          <span class="tag">Security Ops</span>
-        </div>
-      </div>
-
-      <!-- Right panel -->
-      <div class="hero-right">
-        <p class="panel-label">// Current Status</p>
-
-        <div class="status-item">
-          <div class="status-icon">🎓</div>
-          <div class="status-info">
-            <div class="status-title">IT Studies</div>
-            <div class="status-sub">Pursuing formal education in IT systems & cybersecurity</div>
+        <!-- 1. Cybersecurity -->
+        <div class="cert-item">
+          <img src="assets/ITS-Badges-Cybersecurity.png" alt="ITS Cybersecurity Badge" class="cert-badge-img" loading="lazy"/>
+          <div class="cert-info">
+            <div class="cert-name">
+              <a href="https://www.credly.com/badges/67e8b0c3-d887-49ae-8bb8-5aa6fccc0096/public_url" target="_blank" rel="noopener noreferrer">
+                ITS: Cybersecurity
+              </a>
+            </div>
+            <div class="cert-scope">Threat defense, incident response fundamentals, vulnerability identification &amp; mitigation</div>
           </div>
-          <span class="status-badge badge-active">Active</span>
+          <a href="https://www.credly.com/badges/67e8b0c3-d887-49ae-8bb8-5aa6fccc0096/public_url" target="_blank" rel="noopener noreferrer" class="cert-verify-link">
+            Verify on Credly &rarr;
+          </a>
         </div>
 
-        <div class="status-item">
-          <div class="status-icon">🛡️</div>
-          <div class="status-info">
-            <div class="status-title">Portfolio</div>
-            <div class="status-sub">Building projects, labs & CTF writeups</div>
+        <!-- 2. Network Security -->
+        <div class="cert-item">
+          <img src="assets/ITS-Badges_Network-Security_1200px.png" alt="ITS Network Security Badge" class="cert-badge-img" loading="lazy"/>
+          <div class="cert-info">
+            <div class="cert-name">
+              <a href="https://www.credly.com/badges/43fb0042-cc7e-415d-abad-2189c1cd418e/public_url" target="_blank" rel="noopener noreferrer">
+                ITS: Network Security
+              </a>
+            </div>
+            <div class="cert-scope">Firewalls, packet filtering, network segmentation, secure remote access &amp; ACLs</div>
           </div>
-          <span class="status-badge badge-soon">Soon</span>
+          <a href="https://www.credly.com/badges/43fb0042-cc7e-415d-abad-2189c1cd418e/public_url" target="_blank" rel="noopener noreferrer" class="cert-verify-link">
+            Verify on Credly &rarr;
+          </a>
         </div>
 
-        <div class="status-item">
-          <div class="status-icon">🏅</div>
-          <div class="status-info">
-            <div class="status-title">Certifications</div>
-            <div class="status-sub">ITS, CompTIA Security+, CJCA & more — in progress</div>
+        <!-- 3. Networking -->
+        <div class="cert-item">
+          <img src="assets/ITS-Badges_Networking_1200px.png" alt="ITS Networking Badge" class="cert-badge-img" loading="lazy"/>
+          <div class="cert-info">
+            <div class="cert-name">
+              <a href="https://www.credly.com/badges/1cc1bc31-c832-4818-b3c1-87b51952a040/public_url" target="_blank" rel="noopener noreferrer">
+                ITS: Networking
+              </a>
+            </div>
+            <div class="cert-scope">TCP/IP stack, IPv4/IPv6 subnetting, routing protocols &amp; network diagnostic tools</div>
           </div>
-          <span class="status-badge badge-soon">Soon</span>
+          <a href="https://www.credly.com/badges/1cc1bc31-c832-4818-b3c1-87b51952a040/public_url" target="_blank" rel="noopener noreferrer" class="cert-verify-link">
+            Verify on Credly &rarr;
+          </a>
         </div>
 
-        <div class="avail-strip">
-          <div class="avail-dot"></div>
-          <p class="avail-text">Open to <strong>internships</strong> — reach out anytime.</p>
+        <!-- 4. Cloud Computing -->
+        <div class="cert-item">
+          <img src="assets/_ITS-Badges-Cloud-Comput.png" alt="ITS Cloud Computing Badge" class="cert-badge-img" loading="lazy"/>
+          <div class="cert-info">
+            <div class="cert-name">
+              <a href="https://www.credly.com/badges/fc68f453-9ccd-4d00-9b4c-a4078bf8a861/public_url" target="_blank" rel="noopener noreferrer">
+                ITS: Cloud Computing
+              </a>
+            </div>
+            <div class="cert-scope">Cloud architecture models, security governance, service models &amp; IAM principles</div>
+          </div>
+          <a href="https://www.credly.com/badges/fc68f453-9ccd-4d00-9b4c-a4078bf8a861/public_url" target="_blank" rel="noopener noreferrer" class="cert-verify-link">
+            Verify on Credly &rarr;
+          </a>
         </div>
-      </div>
 
+        <!-- 5. HTML and CSS -->
+        <div class="cert-item">
+          <img src="assets/ITS-Badges_HTML-and-CSS_1200px.png" alt="ITS HTML and CSS Badge" class="cert-badge-img" loading="lazy"/>
+          <div class="cert-info">
+            <div class="cert-name">
+              <a href="https://www.credly.com/badges/a78db9a3-7462-425f-8c62-ecef82db83f5/public_url" target="_blank" rel="noopener noreferrer">
+                ITS: HTML and CSS
+              </a>
+            </div>
+            <div class="cert-scope">Semantic markup, responsive design principles, web standards &amp; presentation styling</div>
+          </div>
+          <a href="https://www.credly.com/badges/a78db9a3-7462-425f-8c62-ecef82db83f5/public_url" target="_blank" rel="noopener noreferrer" class="cert-verify-link">
+            Verify on Credly &rarr;
+          </a>
+        </div>
+
+        <!-- HTB CJCA Career Path Callout -->
+        <div class="htb-callout">
+          <img src="assets/HTB CJCA career path.png" alt="Hack The Box CJCA Path Graphic" class="htb-img" loading="lazy"/>
+          <div class="htb-content">
+            <span class="htb-tag">Active Learning Journey</span>
+            <h3 class="htb-title">Certified Junior Cybersecurity Analyst (CJCA)</h3>
+            <p class="htb-desc">
+              Progressing through Hack The Box Academy's blue-team analyst track. Practical modules focus on real-world SOC workflows: triaging live network captures in Wireshark, analyzing Sysmon and Windows event logs, and mapping attacker behaviors to the MITRE ATT&amp;CK framework.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Labs & Technical Projects -->
+      <section id="labs">
+        <div class="section-head">
+          <h2 class="section-title">Technical Write-Ups &amp; Labs</h2>
+          <span class="section-meta">Hack The Box Academy</span>
+        </div>
+
+        <p style="font-size: 14.5px; color: var(--text-muted); margin-bottom: 24px;">
+          Documented technical walkthroughs and methodology notes from hands-on lab exercises in penetration testing, network reconnaissance, and Windows system triage:
+        </p>
+
+        <!-- Write-up 1: Nmap -->
+        <article class="lab-entry">
+          <div class="lab-header">
+            <h3 class="lab-title">Network Enumeration with Nmap</h3>
+            <span class="lab-status-tag">HTB Academy &bull; Write-up</span>
+          </div>
+          <p class="lab-desc">
+            Hands-on network reconnaissance: operating system fingerprinting via ICMP TTL analysis, full 65,535 TCP port sweeps, direct service banner grabbing with Netcat, NSE scripting for hidden endpoints, and firewall/packet-filter evasion via source-port spoofing (<code>--source-port 53</code>).
+          </p>
+          <div class="lab-footer">
+            <div class="lab-chips">
+              <span class="lab-chip">Nmap</span>
+              <span class="lab-chip">NSE Scripts</span>
+              <span class="lab-chip">TTL Analysis</span>
+              <span class="lab-chip">Firewall Evasion</span>
+              <span class="lab-chip">Netcat</span>
+            </div>
+            <a href="writeups/network-enumeration-nmap.html" class="lab-link">Read Full Write-up &rarr;</a>
+          </div>
+        </article>
+
+        <!-- Write-up 2: Windows Fundamentals -->
+        <article class="lab-entry">
+          <div class="lab-header">
+            <h3 class="lab-title">Windows Fundamentals &amp; System Triage</h3>
+            <span class="lab-status-tag">HTB Academy &bull; Write-up</span>
+          </div>
+          <p class="lab-desc">
+            Windows endpoint forensics and command-line triage: querying WMI for system telemetry, regex-based service filtering, auditing file access permissions with <code>icacls</code>, extracting local user and security group SIDs, and verifying PowerShell execution policy scopes.
+          </p>
+          <div class="lab-footer">
+            <div class="lab-chips">
+              <span class="lab-chip">PowerShell</span>
+              <span class="lab-chip">WMI Queries</span>
+              <span class="lab-chip">icacls ACLs</span>
+              <span class="lab-chip">SID Auditing</span>
+              <span class="lab-chip">Service Triage</span>
+            </div>
+            <a href="writeups/windows-fundamentals.html" class="lab-link">Read Full Write-up &rarr;</a>
+          </div>
+        </article>
+
+        <!-- Write-up 3: Pentest in a Nutshell -->
+        <article class="lab-entry">
+          <div class="lab-header">
+            <h3 class="lab-title">Penetration Testing in a Nutshell</h3>
+            <span class="lab-status-tag">HTB Academy &bull; Write-up</span>
+          </div>
+          <p class="lab-desc">
+            Full assessment scenario: initial reconnaissance, leveraging anonymous FTP access to recover private SSH keys, command history inspection, automated Linux configuration auditing via LinPEAS, sudo privilege escalation to root, and secondary target SMB enumeration with CrackMapExec.
+          </p>
+          <div class="lab-footer">
+            <div class="lab-chips">
+              <span class="lab-chip">FTP Foothold</span>
+              <span class="lab-chip">SSH Keys</span>
+              <span class="lab-chip">LinPEAS</span>
+              <span class="lab-chip">Sudo Escalation</span>
+              <span class="lab-chip">CrackMapExec</span>
+            </div>
+            <a href="writeups/pentest-in-a-nutshell.html" class="lab-link">Read Full Write-up &rarr;</a>
+          </div>
+        </article>
+      </section>
+
+      <!-- Technical Skills -->
+      <section id="skills">
+        <div class="section-head">
+          <h2 class="section-title">Skills &amp; Technologies</h2>
+          <span class="section-meta">Core Stack</span>
+        </div>
+
+        <div class="skills-columns">
+          <div>
+            <h4 class="skill-col-heading">Defensive &amp; SOC</h4>
+            <ul class="skill-items">
+              <li>SIEM Analysis (Splunk)</li>
+              <li>Sysmon &amp; Event Log Triage</li>
+              <li>MITRE ATT&amp;CK Mapping</li>
+              <li>Incident Response Basics</li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="skill-col-heading">Network &amp; Security</h4>
+            <ul class="skill-items">
+              <li>Packet Analysis (Wireshark)</li>
+              <li>TCP/IP, Subnetting, DNS</li>
+              <li>Network Recon (Nmap)</li>
+              <li>Firewall &amp; ACL Rules</li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="skill-col-heading">Systems &amp; Scripting</h4>
+            <ul class="skill-items">
+              <li>Linux (Ubuntu, Kali)</li>
+              <li>Windows Server Administration</li>
+              <li>Python 3 (Automation)</li>
+              <li>Bash &amp; PowerShell Cmdlets</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Education -->
+      <section id="education">
+        <div class="section-head">
+          <h2 class="section-title">Education</h2>
+          <span class="section-meta">Undergraduate</span>
+        </div>
+
+        <div class="edu-row">
+          <span class="edu-title">Bachelor of Science in Information Technology</span>
+          <span class="edu-year">2023 &mdash; Present (Year 3)</span>
+        </div>
+        <p class="edu-details">
+          Undergraduate coursework focused on information assurance, networking, operating system administration, database systems, and systems analysis.
+        </p>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact">
+        <div class="contact-box">
+          <h3>Get In Touch</h3>
+          <p>
+            I am currently open to internship opportunities in security operations, threat analysis, and IT infrastructure. If you'd like to talk about open positions, lab projects, or certifications, feel free to reach out.
+          </p>
+
+          <div class="contact-action-row">
+            <span style="font-family: var(--font-mono); font-size: 14px; background: var(--bg-page); border: 1px solid var(--line); padding: 8px 14px; border-radius: 4px; color: var(--text-main); user-select: all;">canciokelvincharles@gmail.com</span>
+            <button class="btn-copy" id="copyBtn" onclick="copyEmail()">
+              Copy Email Address
+            </button>
+          </div>
+        </div>
+      </section>
     </main>
 
     <!-- Footer -->
     <footer>
-      <p class="footer-copy">© 2025 Kelvin Cancio — All rights reserved.</p>
-      <div class="footer-links">
-        <a href="#">GitHub</a>
-        <a href="https://www.linkedin.com/in/kelvin-charles-cancio-810674388">LinkedIn</a>
-        <a href="#">HackTheBox</a>
+      <div>
+        &copy; <span id="year">2025</span> Kelvin Charles Cancio
+      </div>
+      <div class="footer-nav">
+        <a href="https://www.linkedin.com/in/kelvin-charles-cancio-810674388" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://www.credly.com/users/kelvin-charles-cancio/badges/credly" target="_blank" rel="noopener noreferrer">Credly</a>
+        <a href="https://github.com/keyciee" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="#contact">Contact</a>
       </div>
     </footer>
-
   </div>
 
   <script>
-    const cursor = document.getElementById('cursor');
-    const ring   = document.getElementById('cursorRing');
-    let mx=0,my=0,rx=0,ry=0;
+    document.getElementById('year').textContent = new Date().getFullYear();
 
-    document.addEventListener('mousemove', e => {
-      mx = e.clientX; my = e.clientY;
-      cursor.style.transform = `translate(${mx-4}px,${my-4}px)`;
-    });
-
-    (function animRing(){
-      rx += (mx-rx-4)*0.1;
-      ry += (my-ry-4)*0.1;
-      ring.style.transform = `translate(${rx-11}px,${ry-11}px)`;
-      requestAnimationFrame(animRing);
-    })();
-
-    document.querySelectorAll('a,.btn,.tag').forEach(el => {
-      el.addEventListener('mouseenter',()=>{ ring.style.transform+=' scale(1.6)'; ring.style.opacity='0.9'; ring.style.borderColor='var(--gold)'; });
-      el.addEventListener('mouseleave',()=>{ ring.style.opacity='0.5'; ring.style.borderColor='var(--gold)'; });
-    });
+    function copyEmail() {
+      const email = 'canciokelvincharles@gmail.com';
+      navigator.clipboard.writeText(email).then(() => {
+        const btn = document.getElementById('copyBtn');
+        btn.textContent = 'Copied to Clipboard!';
+        setTimeout(() => {
+          btn.textContent = 'Copy Email Address';
+        }, 2200);
+      }).catch(() => {
+        window.location.href = `mailto:${email}`;
+      });
+    }
   </script>
 </body>
 </html>

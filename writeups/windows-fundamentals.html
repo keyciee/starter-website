@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Windows Fundamentals &amp; System Triage &mdash; Lab Write-up &bull; Kelvin Cancio</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg-page: #FBF8F3;
+      --bg-card: #FFFFFF;
+      --text-main: #1F1C18;
+      --text-muted: #57524A;
+      --text-dim: #847C72;
+      --line: #E8E0D2;
+      --line-strong: #D5C9B5;
+      --accent: #B45309;
+      --accent-hover: #92400E;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-serif: 'Newsreader', Garamond, serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --max-width: 760px;
+    }
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      font-size: 15.5px;
+      line-height: 1.75;
+      padding: 0 20px 80px;
+    }
+    .wrapper { max-width: var(--max-width); margin: 0 auto; }
+    header {
+      padding: 40px 0 32px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 40px;
+    }
+    .back-link {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+    .back-link:hover { text-decoration: underline; }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(30px, 5vw, 40px);
+      font-weight: 500;
+      line-height: 1.2;
+      color: var(--text-main);
+      margin-bottom: 12px;
+    }
+    .meta-bar {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-dim);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    h2 {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 500;
+      margin: 36px 0 14px;
+      color: var(--text-main);
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 6px;
+    }
+    p { margin-bottom: 16px; color: var(--text-muted); }
+    ul { margin-bottom: 18px; padding-left: 24px; color: var(--text-muted); }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: var(--text-main);
+    }
+    pre {
+      background: #181614;
+      color: #F5EFE6;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.6;
+      padding: 16px 20px;
+      border-radius: 6px;
+      overflow-x: auto;
+      margin: 14px 0 22px;
+      border: 1px solid #2B2621;
+    }
+    pre code { background: transparent; border: none; color: inherit; padding: 0; }
+    .callout {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      padding: 16px 20px;
+      border-radius: 4px;
+      margin: 20px 0;
+      font-size: 14.5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <header>
+      <a href="../index.html" class="back-link">&larr; Back to Portfolio</a>
+      <h1>Windows Fundamentals &amp; PowerShell Triage</h1>
+      <div class="meta-bar">
+        <span>Track: Hack The Box Academy</span>
+        <span>&bull;</span>
+        <span>Focus: WMI &bull; ACL Auditing &bull; Service Forensics &bull; SIDs</span>
+        <span>&bull;</span>
+        <span>Author: Kelvin Charles Cancio</span>
+      </div>
+    </header>
+
+    <main>
+      <div class="callout">
+        <strong>Overview:</strong> Notes and operational commands captured during the <em>Windows Fundamentals</em> module on Hack The Box. Focuses on command-line system inspection, WMI telemetry queries, file permission checks via <code>icacls</code>, service filtering, and security identifier (SID) auditing in Windows enterprise environments.
+      </div>
+
+      <h2>1. Remote Desktop Connection via CLI</h2>
+      <p>
+        Connecting to the Windows assessment target from a Linux attacking instance using FreeRDP:
+      </p>
+      <pre><code># Install FreeRDP client
+sudo apt install freerdp3-x11
+
+# Authenticate over RDP
+xfreerdp3 /v:&lt;target address&gt; /u:&lt;username&gt; /p:&lt;password&gt;</code></pre>
+
+      <h2>2. System Information &amp; WMI Telemetry</h2>
+      <p>
+        Windows Management Instrumentation (WMI) provides access to core operating system attributes without requiring third-party tools:
+      </p>
+      <pre><code># Retrieve OS serial number, build number, and version details
+Get-WmiObject -Class Win32_OperatingSystem | Select-Object SystemDirectory, BuildNumber, SerialNumber, Version | Format-Table -AutoSize</code></pre>
+
+      <h2>3. File Permissions &amp; Access Control Lists (ACLs)</h2>
+      <p>
+        Auditing directory permissions using <code>icacls</code> helps identify misconfigured permissions, weak inherited access, or writable paths for non-privileged accounts:
+      </p>
+      <pre><code># Inspect ACLs on user profile directory
+icacls C:\Users</code></pre>
+
+      <h2>4. Service Triage &amp; Regex Filtering</h2>
+      <p>
+        Filtering system services by matching substrings across service names, display names, and executable binary pathnames to locate unquoted service paths or specific third-party daemons:
+      </p>
+      <pre><code>Get-WmiObject win32_service | Where-Object { 
+  $_.Name -match "pdf" -or 
+  $_.DisplayName -match "pdf" -or 
+  $_.PathName -match "pdf" 
+} | Select-Object Name, DisplayName, PathName | Format-Table -AutoSize</code></pre>
+
+      <h2>5. Security Identifiers (SIDs) &amp; Account Management</h2>
+      <p>
+        Auditing local user accounts and security groups to identify their assigned Security Identifier (SID):
+      </p>
+      <pre><code># Retrieve user SID
+Get-LocalUser -Name "bob.smith" | Select-Object Name, SID
+
+# Retrieve security group SID
+Get-LocalUser -Name "HR" | Select-Object Name, SID
+
+# Provisioning local user account via net.exe
+net user Jim MyP@ssword123 /add</code></pre>
+
+      <h2>6. Execution Policy &amp; Environment Diagnostics</h2>
+      <p>
+        Checking PowerShell execution policy across all scopes (MachinePolicy, UserPolicy, Process, CurrentUser, LocalMachine) and inspecting command aliases:
+      </p>
+      <pre><code># View execution policy per scope
+Get-ExecutionPolicy -List
+
+# Determine alias definition for specific system binaries
+Get-Alias | Where-Object { $_.Definition -match "ipconfig" }</code></pre>
+
+      <div class="callout">
+        <strong>Analyst Takeaway:</strong> In enterprise incident response, relying on built-in PowerShell cmdlets and WMI queries allows investigators to collect forensic artifacts and verify permissions without introducing external binaries or triggering noise on the endpoint.
+      </div>
+    </main>
+  </div>
+</body>
+</html>
