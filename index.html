@@ -234,6 +234,31 @@
       transition: transform 0.2s ease;
     }
 
+    .comp-badge-img {
+      width: 82px;
+      height: 48px;
+      object-fit: contain;
+      background: #08172c;
+      border-radius: 6px;
+      padding: 3px 5px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .comp-rank-badge {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      color: #047857;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      padding: 5px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      align-self: center;
+    }
+
     .cert-item:hover .cert-badge-img {
       transform: scale(1.06);
     }
@@ -573,6 +598,9 @@
       .cert-verify-link {
         align-self: flex-start;
       }
+      .comp-rank-badge {
+        align-self: flex-start;
+      }
       .htb-callout {
         flex-direction: column;
         align-items: flex-start;
@@ -590,6 +618,7 @@
         <nav>
           <a href="#about">About</a>
           <a href="#credentials">Credentials</a>
+          <a href="#competitions">Competitions</a>
           <a href="#labs">Labs &amp; Projects</a>
           <a href="#skills">Skills</a>
           <a href="#contact">Contact</a>
@@ -605,7 +634,7 @@
         </h1>
 
         <p class="intro-text">
-          Hi, I'm Kelvin. I am a 3rd-year <strong>Information Technology undergraduate</strong> preparing for an early-career path in security operations (SOC) and defensive cyber analysis. Rather than relying on generic claims, I focus on practical competence: I hold <strong>5 verified ITS certifications</strong> hosted on Credly and actively log hands-on lab time through the <strong>Hack The Box CJCA path</strong>.
+          Hi, I'm Kelvin. I am a 3rd-year <strong>Information Technology undergraduate</strong> (UPHSD Molino, 1.54 GWA) preparing for an early-career path in security operations (SOC) and defensive cyber analysis. Rather than relying on generic claims, I focus on practical competence: I hold <strong>5 verified ITS certifications</strong> hosted on Credly, placed <strong>5th out of 16 teams</strong> (Batch 2) at the 15th I.T. Skills Olympics Cybersecurity CTF, and actively log hands-on lab time through the <strong>Hack The Box CJCA path</strong>.
         </p>
 
         <div class="intro-links">
@@ -720,6 +749,36 @@
               Progressing through Hack The Box Academy's blue-team analyst track. Practical modules focus on real-world SOC workflows: triaging live network captures in Wireshark, analyzing Sysmon and Windows event logs, and mapping attacker behaviors to the MITRE ATT&amp;CK framework.
             </p>
           </div>
+        </div>
+      </section>
+
+      <!-- Honors & Competitions -->
+      <section id="competitions">
+        <div class="section-head">
+          <h2 class="section-title">Honors &amp; Competitions</h2>
+          <span class="section-meta">Collegiate CTF</span>
+        </div>
+
+        <p style="font-size: 14.5px; color: var(--text-muted); margin-bottom: 24px;">
+          Competitive cybersecurity and Capture The Flag (CTF) events representing the University of Perpetual Help System DALTA &mdash; Molino Campus:
+        </p>
+
+        <div class="cert-item">
+          <a href="assets/itso-15th-logo.jpg" target="_blank" rel="noopener noreferrer" title="View official 15th I.T. Skills Olympics banner" style="display:flex; flex-shrink: 0;">
+            <img src="assets/itso-15th-logo.jpg" alt="15th I.T. Skills Olympics Logo" class="cert-badge-img comp-badge-img" loading="lazy"/>
+          </a>
+          <div class="cert-info">
+            <div class="cert-name">
+              15th I.T. Skills Olympics &mdash; Cybersecurity Capture The Flag (CTF)
+            </div>
+            <div class="cert-scope">
+              <strong style="color: var(--text-main);">5th Place Finalist (Batch 2)</strong> &bull; University of Makati (UMak) &bull; Nov 4, 2026<br/>
+              Official 3-person delegation representing UPHSD Molino Campus among 32 collegiate institutions. Tackled multi-domain challenges across Cryptography, Steganography, Web Exploitation, Digital Forensics, and Pwning in an isolated, 100% offline air-gapped network (physical UTP cabling).
+            </div>
+          </div>
+          <span class="comp-rank-badge">
+            5th of 16 Teams (Batch 2)
+          </span>
         </div>
       </section>
 
@@ -846,11 +905,11 @@
         </div>
 
         <div class="edu-row">
-          <span class="edu-title">Bachelor of Science in Information Technology</span>
+          <span class="edu-title">Bachelor of Science in Information Technology (BSIT)</span>
           <span class="edu-year">2023 &mdash; Present (Year 3)</span>
         </div>
         <p class="edu-details">
-          Undergraduate coursework focused on information assurance, networking, operating system administration, database systems, and systems analysis.
+          University of Perpetual Help System DALTA &mdash; Molino Campus (GWA: 1.54). Specialization in Game Development. Coursework covers Information Assurance &amp; Security, Data Communications &amp; Networking, Operating Systems Administration, Database Management Systems, and Systems Analysis.
         </p>
       </section>
 
@@ -878,6 +937,8 @@
         &copy; <span id="year">2025</span> Kelvin Charles Cancio
       </div>
       <div class="footer-nav">
+        <a href="#credentials">Credentials</a>
+        <a href="#competitions">Competitions</a>
         <a href="https://www.linkedin.com/in/kelvin-charles-cancio-810674388" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href="https://www.credly.com/users/kelvin-charles-cancio/badges/credly" target="_blank" rel="noopener noreferrer">Credly</a>
         <a href="https://github.com/keyciee" target="_blank" rel="noopener noreferrer">GitHub</a>
