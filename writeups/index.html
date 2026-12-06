@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hack The Box Academy &mdash; CJCA Write-ups &bull; Kelvin Cancio</title>
+  <meta name="description" content="Technical lab write-ups from the Hack The Box Academy Certified Junior Cybersecurity Associate (CJCA) module path by Kelvin Charles Cancio."/>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg-page: #FBF8F3;
+      --bg-card: #FFFFFF;
+      --bg-tint: #F4EFE6;
+      --text-main: #1F1C18;
+      --text-muted: #57524A;
+      --text-dim: #847C72;
+      --line: #E8E0D2;
+      --line-strong: #D5C9B5;
+      --accent: #B45309;
+      --accent-hover: #92400E;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Newsreader', Garamond, Georgia, serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --max-width: 760px;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      font-size: 15.5px;
+      line-height: 1.75;
+      padding: 0 20px 80px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrapper { max-width: var(--max-width); margin: 0 auto; }
+
+    header {
+      padding: 40px 0 32px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 40px;
+    }
+
+    .back-link {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+    .back-link:hover { text-decoration: underline; }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(30px, 5vw, 40px);
+      font-weight: 500;
+      line-height: 1.2;
+      color: var(--text-main);
+      margin-bottom: 12px;
+    }
+
+    .meta-bar {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-dim);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .intro-desc {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .lab-entry {
+      padding: 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      margin-bottom: 18px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .lab-entry:hover {
+      border-color: var(--line-strong);
+      box-shadow: 0 4px 16px rgba(31, 28, 24, 0.04);
+    }
+
+    .lab-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .lab-title {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    .lab-title a {
+      color: inherit;
+      text-decoration: none;
+    }
+    .lab-title a:hover {
+      color: var(--accent);
+    }
+
+    .lab-status-tag {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-dim);
+    }
+
+    .lab-desc {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      line-height: 1.65;
+      margin-bottom: 16px;
+    }
+
+    .lab-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .lab-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .lab-chip {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+      background: var(--bg-tint);
+      padding: 3px 9px;
+      border-radius: 3px;
+    }
+
+    .lab-link {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .lab-link:hover {
+      text-decoration: underline;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      background: #F4EFE6;
+      padding: 2px 5px;
+      border-radius: 3px;
+      color: var(--accent-hover);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <header>
+      <a href="../index.html#labs" class="back-link">&larr; Back to Portfolio</a>
+      <h1>Hack The Box Academy &mdash; CJCA Path</h1>
+      <div class="meta-bar">
+        <span>Track: HTB Certified Junior Cybersecurity Associate (CJCA)</span>
+        <span>&bull;</span>
+        <span>3 Module Write-ups</span>
+        <span>&bull;</span>
+        <span>Author: Kelvin Charles Cancio</span>
+      </div>
+      <p class="intro-desc">
+        Documented technical walkthroughs and methodology notes from hands-on lab exercises along the Hack The Box Academy CJCA career path, covering network reconnaissance, Windows endpoint triage, and full penetration testing lifecycles.
+      </p>
+    </header>
+
+    <main>
+      <!-- Write-up 1: Nmap -->
+      <article class="lab-entry">
+        <div class="lab-header">
+          <h2 class="lab-title"><a href="network-enumeration-nmap.html">Network Enumeration with Nmap</a></h2>
+          <span class="lab-status-tag">HTB Academy &bull; Module Write-up</span>
+        </div>
+        <p class="lab-desc">
+          Hands-on network reconnaissance: operating system fingerprinting via ICMP TTL analysis, full 65,535 TCP port sweeps, direct service banner grabbing with Netcat, NSE scripting for hidden endpoints, and firewall/packet-filter evasion via source-port spoofing (<code>--source-port 53</code>).
+        </p>
+        <div class="lab-footer">
+          <div class="lab-chips">
+            <span class="lab-chip">Nmap</span>
+            <span class="lab-chip">NSE Scripts</span>
+            <span class="lab-chip">TTL Analysis</span>
+            <span class="lab-chip">Firewall Evasion</span>
+            <span class="lab-chip">Netcat</span>
+          </div>
+          <a href="network-enumeration-nmap.html" class="lab-link">Read Full Write-up &rarr;</a>
+        </div>
+      </article>
+
+      <!-- Write-up 2: Windows Fundamentals -->
+      <article class="lab-entry">
+        <div class="lab-header">
+          <h2 class="lab-title"><a href="windows-fundamentals.html">Windows Fundamentals &amp; System Triage</a></h2>
+          <span class="lab-status-tag">HTB Academy &bull; Module Write-up</span>
+        </div>
+        <p class="lab-desc">
+          Windows endpoint forensics and command-line triage: querying WMI for system telemetry, regex-based service filtering, auditing file access permissions with <code>icacls</code>, extracting local user and security group SIDs, and verifying PowerShell execution policy scopes.
+        </p>
+        <div class="lab-footer">
+          <div class="lab-chips">
+            <span class="lab-chip">PowerShell</span>
+            <span class="lab-chip">WMI Queries</span>
+            <span class="lab-chip">icacls ACLs</span>
+            <span class="lab-chip">SID Auditing</span>
+            <span class="lab-chip">Service Triage</span>
+          </div>
+          <a href="windows-fundamentals.html" class="lab-link">Read Full Write-up &rarr;</a>
+        </div>
+      </article>
+
+      <!-- Write-up 3: Pentest in a Nutshell -->
+      <article class="lab-entry">
+        <div class="lab-header">
+          <h2 class="lab-title"><a href="pentest-in-a-nutshell.html">Penetration Testing in a Nutshell</a></h2>
+          <span class="lab-status-tag">HTB Academy &bull; Module Write-up</span>
+        </div>
+        <p class="lab-desc">
+          Full assessment scenario: initial reconnaissance, leveraging anonymous FTP access to recover private SSH keys, command history inspection, automated Linux configuration auditing via LinPEAS, sudo privilege escalation to root, and secondary target SMB enumeration with CrackMapExec.
+        </p>
+        <div class="lab-footer">
+          <div class="lab-chips">
+            <span class="lab-chip">FTP Foothold</span>
+            <span class="lab-chip">SSH Keys</span>
+            <span class="lab-chip">LinPEAS</span>
+            <span class="lab-chip">Sudo Escalation</span>
+            <span class="lab-chip">CrackMapExec</span>
+          </div>
+          <a href="pentest-in-a-nutshell.html" class="lab-link">Read Full Write-up &rarr;</a>
+        </div>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

@@ -4,7 +4,7 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Kelvin Charles Cancio &mdash; Information Technology &amp; Cybersecurity</title>
-  <meta name="description" content="Personal website of Kelvin Charles Cancio — 3rd-year IT student, 5x ITS certified, and aspiring cybersecurity analyst."/>
+  <meta name="description" content="Personal website of Kelvin Charles Cancio — 3rd-year IT student, HTB CJCA &amp; 5x ITS certified, and aspiring cybersecurity analyst."/>
   
   <!-- Clean, warm humanist typography inspired by bespoke engineering sites -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -305,31 +305,35 @@
       border-color: var(--accent);
     }
 
-    /* HTB CJCA Callout with real graphic */
+    /* Featured HTB CJCA Credential Card */
     .htb-callout {
       background: var(--bg-card);
       border: 1px solid var(--line);
       border-left: 3px solid #10b981;
       padding: 20px 22px;
       border-radius: 6px;
-      margin-top: 24px;
+      margin-bottom: 22px;
       display: flex;
       align-items: center;
       gap: 20px;
     }
 
     .htb-img {
-      width: 80px;
-      height: 80px;
-      border-radius: 8px;
-      object-fit: cover;
+      width: 82px;
+      height: 82px;
+      object-fit: contain;
       flex-shrink: 0;
-      border: 1px solid var(--line);
-      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      filter: drop-shadow(0 2px 6px rgba(0,0,0,0.08));
+      transition: transform 0.2s ease;
+    }
+
+    .htb-callout:hover .htb-img {
+      transform: scale(1.05);
     }
 
     .htb-content {
       flex: 1;
+      min-width: 0;
     }
 
     .htb-tag {
@@ -352,10 +356,57 @@
       margin-bottom: 4px;
     }
 
+    .htb-title a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .htb-title a:hover {
+      color: var(--accent);
+    }
+
     .htb-desc {
       font-size: 13.5px;
       color: var(--text-muted);
       line-height: 1.6;
+    }
+
+    .htb-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .htb-cert-id {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-dim);
+    }
+
+    .cert-pdf-link {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      border: 1px solid var(--line-strong);
+      padding: 4px 10px;
+      border-radius: 4px;
+      white-space: nowrap;
+      text-decoration: none;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s ease;
+    }
+
+    .cert-pdf-link:hover {
+      background: var(--text-main);
+      color: #FFFFFF;
+      border-color: var(--text-main);
     }
 
     /* Labs & Projects */
@@ -634,7 +685,7 @@
         </h1>
 
         <p class="intro-text">
-          Hi, I'm Kelvin. I am a 3rd-year <strong>Information Technology undergraduate</strong> (UPHSD Molino, 1.54 GWA) preparing for an early-career path in security operations (SOC) and defensive cyber analysis. Rather than relying on generic claims, I focus on practical competence: I hold <strong>5 verified ITS certifications</strong> hosted on Credly, placed <strong>5th out of 16 teams</strong> (Batch 2) at the 15th I.T. Skills Olympics Cybersecurity CTF, and actively log hands-on lab time through the <strong>Hack The Box CJCA path</strong>.
+          Hi, I'm Kelvin. I am a 3rd-year <strong>Information Technology undergraduate</strong> (UPHSD Molino, 1.54 GWA) preparing for an early-career path in security operations (SOC) and defensive cyber analysis. Rather than relying on generic claims, I focus on practical competence: I hold the <strong>Hack The Box Certified Junior Cybersecurity Associate (CJCA)</strong> certification alongside <strong>5 verified ITS certifications</strong> hosted on Credly, placed <strong>5th out of 16 teams</strong> (Batch 2) at the 15th I.T. Skills Olympics Cybersecurity CTF, and document hands-on lab work from <strong>Hack The Box Academy</strong>.
         </p>
 
         <div class="intro-links">
@@ -652,12 +703,39 @@
       <section id="credentials">
         <div class="section-head">
           <h2 class="section-title">Verified Credentials</h2>
-          <span class="section-meta">Certiport / Pearson VUE</span>
+          <span class="section-meta">Hack The Box &amp; Certiport / Pearson VUE</span>
         </div>
 
         <p style="font-size: 14.5px; color: var(--text-muted); margin-bottom: 24px;">
-          I have completed five Level 1 Information Technology Specialist (ITS) certifications, confirming foundational competence across core infrastructure and security domains. Each credential is independently verifiable via Credly:
+          Industry-recognized certifications spanning hands-on practical security operations and core IT infrastructure. Each credential is independently verifiable via Credly:
         </p>
+
+        <!-- Featured: HTB CJCA -->
+        <div class="htb-callout">
+          <a href="https://www.credly.com/badges/0fd5dbf0-0f7f-4b4a-806c-46d147f9637d/public_url" target="_blank" rel="noopener noreferrer" style="display: flex; flex-shrink: 0;">
+            <img src="assets/htb-certified-junior-cybersecurity-associate-htb-cj.png" alt="HTB Certified Junior Cybersecurity Associate (CJCA) Credly Badge" class="htb-img" loading="lazy"/>
+          </a>
+          <div class="htb-content">
+            <span class="htb-tag">Certified &bull; Nov 30, 2026</span>
+            <h3 class="htb-title">
+              <a href="https://www.credly.com/badges/0fd5dbf0-0f7f-4b4a-806c-46d147f9637d/public_url" target="_blank" rel="noopener noreferrer">
+                HTB Certified Junior Cybersecurity Associate (CJCA)
+              </a>
+            </h3>
+            <p class="htb-desc">
+              Hands-on certification from Hack The Box validating hybrid offensive and defensive cybersecurity competencies: identifying common vulnerabilities, performing basic (post-)exploitation, conducting SIEM-assisted security monitoring, analyzing network traffic and logs, detecting intrusions, and assessing &amp; reporting security issues in enterprise environments.
+            </p>
+            <div class="htb-actions">
+              <a href="https://www.credly.com/badges/0fd5dbf0-0f7f-4b4a-806c-46d147f9637d/public_url" target="_blank" rel="noopener noreferrer" class="cert-verify-link">
+                Verify on Credly &rarr;
+              </a>
+              <a href="assets/HTB%20Certified%20Junior%20Cybersecurity%20Associate%20-%20certificate.pdf" target="_blank" rel="noopener noreferrer" class="cert-pdf-link">
+                View Certificate (PDF) &rarr;
+              </a>
+              <span class="htb-cert-id">ID: HTBCERT-831D691F48</span>
+            </div>
+          </div>
+        </div>
 
         <!-- 1. Cybersecurity -->
         <div class="cert-item">
@@ -738,18 +816,6 @@
             Verify on Credly &rarr;
           </a>
         </div>
-
-        <!-- HTB CJCA Career Path Callout -->
-        <div class="htb-callout">
-          <img src="assets/HTB CJCA career path.png" alt="Hack The Box CJCA Path Graphic" class="htb-img" loading="lazy"/>
-          <div class="htb-content">
-            <span class="htb-tag">Active Learning Journey</span>
-            <h3 class="htb-title">Certified Junior Cybersecurity Analyst (CJCA)</h3>
-            <p class="htb-desc">
-              Progressing through Hack The Box Academy's blue-team analyst track. Practical modules focus on real-world SOC workflows: triaging live network captures in Wireshark, analyzing Sysmon and Windows event logs, and mapping attacker behaviors to the MITRE ATT&amp;CK framework.
-            </p>
-          </div>
-        </div>
       </section>
 
       <!-- Honors & Competitions -->
@@ -786,75 +852,34 @@
       <section id="labs">
         <div class="section-head">
           <h2 class="section-title">Technical Write-Ups &amp; Labs</h2>
-          <span class="section-meta">Hack The Box Academy</span>
+          <span class="section-meta">Labs</span>
         </div>
 
         <p style="font-size: 14.5px; color: var(--text-muted); margin-bottom: 24px;">
-          Documented technical walkthroughs and methodology notes from hands-on lab exercises in penetration testing, network reconnaissance, and Windows system triage:
+          Documented technical walkthroughs and methodology notes from hands-on security labs:
         </p>
 
-        <!-- Write-up 1: Nmap -->
-        <article class="lab-entry">
-          <div class="lab-header">
-            <h3 class="lab-title">Network Enumeration with Nmap</h3>
-            <span class="lab-status-tag">HTB Academy &bull; Write-up</span>
-          </div>
-          <p class="lab-desc">
-            Hands-on network reconnaissance: operating system fingerprinting via ICMP TTL analysis, full 65,535 TCP port sweeps, direct service banner grabbing with Netcat, NSE scripting for hidden endpoints, and firewall/packet-filter evasion via source-port spoofing (<code>--source-port 53</code>).
-          </p>
-          <div class="lab-footer">
-            <div class="lab-chips">
-              <span class="lab-chip">Nmap</span>
-              <span class="lab-chip">NSE Scripts</span>
-              <span class="lab-chip">TTL Analysis</span>
-              <span class="lab-chip">Firewall Evasion</span>
-              <span class="lab-chip">Netcat</span>
+        <!-- Hack The Box Academy Hub -->
+        <a href="writeups/index.html" style="text-decoration: none; color: inherit; display: block;">
+          <article class="lab-entry" style="cursor: pointer;">
+            <div class="lab-header">
+              <h3 class="lab-title">Hack The Box Academy</h3>
+              <span class="lab-status-tag">CJCA Path &bull; 3 Write-ups</span>
             </div>
-            <a href="writeups/network-enumeration-nmap.html" class="lab-link">Read Full Write-up &rarr;</a>
-          </div>
-        </article>
-
-        <!-- Write-up 2: Windows Fundamentals -->
-        <article class="lab-entry">
-          <div class="lab-header">
-            <h3 class="lab-title">Windows Fundamentals &amp; System Triage</h3>
-            <span class="lab-status-tag">HTB Academy &bull; Write-up</span>
-          </div>
-          <p class="lab-desc">
-            Windows endpoint forensics and command-line triage: querying WMI for system telemetry, regex-based service filtering, auditing file access permissions with <code>icacls</code>, extracting local user and security group SIDs, and verifying PowerShell execution policy scopes.
-          </p>
-          <div class="lab-footer">
-            <div class="lab-chips">
-              <span class="lab-chip">PowerShell</span>
-              <span class="lab-chip">WMI Queries</span>
-              <span class="lab-chip">icacls ACLs</span>
-              <span class="lab-chip">SID Auditing</span>
-              <span class="lab-chip">Service Triage</span>
+            <p class="lab-desc">
+              Click to view all technical write-ups along the HTB Certified Junior Cybersecurity Associate (CJCA) module path, covering network reconnaissance with Nmap, Windows endpoint &amp; WMI triage, and full penetration testing lifecycles.
+            </p>
+            <div class="lab-footer">
+              <div class="lab-chips">
+                <span class="lab-chip">Network Enumeration</span>
+                <span class="lab-chip">Windows Triage</span>
+                <span class="lab-chip">Penetration Testing</span>
+                <span class="lab-chip">SOC Workflows</span>
+              </div>
+              <span class="lab-link">View CJCA Write-ups &rarr;</span>
             </div>
-            <a href="writeups/windows-fundamentals.html" class="lab-link">Read Full Write-up &rarr;</a>
-          </div>
-        </article>
-
-        <!-- Write-up 3: Pentest in a Nutshell -->
-        <article class="lab-entry">
-          <div class="lab-header">
-            <h3 class="lab-title">Penetration Testing in a Nutshell</h3>
-            <span class="lab-status-tag">HTB Academy &bull; Write-up</span>
-          </div>
-          <p class="lab-desc">
-            Full assessment scenario: initial reconnaissance, leveraging anonymous FTP access to recover private SSH keys, command history inspection, automated Linux configuration auditing via LinPEAS, sudo privilege escalation to root, and secondary target SMB enumeration with CrackMapExec.
-          </p>
-          <div class="lab-footer">
-            <div class="lab-chips">
-              <span class="lab-chip">FTP Foothold</span>
-              <span class="lab-chip">SSH Keys</span>
-              <span class="lab-chip">LinPEAS</span>
-              <span class="lab-chip">Sudo Escalation</span>
-              <span class="lab-chip">CrackMapExec</span>
-            </div>
-            <a href="writeups/pentest-in-a-nutshell.html" class="lab-link">Read Full Write-up &rarr;</a>
-          </div>
-        </article>
+          </article>
+        </a>
       </section>
 
       <!-- Technical Skills -->
