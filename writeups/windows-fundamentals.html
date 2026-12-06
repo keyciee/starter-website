@@ -4,6 +4,8 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Windows Fundamentals &amp; System Triage &mdash; Lab Write-up &bull; Kelvin Cancio</title>
+  <meta name="description" content="Methodology notes from the Hack The Box Academy Windows Fundamentals module covering PowerShell, WMI, ACLs, and SIDs."/>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg"/>
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -128,7 +130,7 @@
 
     <main>
       <div class="callout">
-        <strong>Overview:</strong> Notes and operational commands captured during the <em>Windows Fundamentals</em> module on Hack The Box. Focuses on command-line system inspection, WMI telemetry queries, file permission checks via <code>icacls</code>, service filtering, and security identifier (SID) auditing in Windows enterprise environments.
+        <strong>Overview &amp; Disclaimer:</strong> Personal study notes and operational commands based on the <em>Windows Fundamentals</em> module on Hack The Box Academy. Focuses on command-line system inspection, WMI telemetry queries, file permission checks via <code>icacls</code>, service filtering, and security identifier (SID) auditing in Windows environments. Lab-specific identifiers and answers have been generalized in accordance with Hack The Box Academy&rsquo;s terms.
       </div>
 
       <h2>1. Remote Desktop Connection via CLI</h2>
@@ -169,14 +171,14 @@ icacls C:\Users</code></pre>
       <p>
         Auditing local user accounts and security groups to identify their assigned Security Identifier (SID):
       </p>
-      <pre><code># Retrieve user SID
-Get-LocalUser -Name "bob.smith" | Select-Object Name, SID
+      <pre><code># Retrieve local user SID
+Get-LocalUser -Name "&lt;username&gt;" | Select-Object Name, SID
 
-# Retrieve security group SID
-Get-LocalUser -Name "HR" | Select-Object Name, SID
+# Retrieve local security group SID
+Get-LocalGroup -Name "&lt;group_name&gt;" | Select-Object Name, SID
 
-# Provisioning local user account via net.exe
-net user Jim MyP@ssword123 /add</code></pre>
+# Provisioning a local user account via net.exe
+net user &lt;username&gt; &lt;password&gt; /add</code></pre>
 
       <h2>6. Execution Policy &amp; Environment Diagnostics</h2>
       <p>

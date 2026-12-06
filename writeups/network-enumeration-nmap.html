@@ -4,6 +4,8 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Network Enumeration with Nmap &mdash; Lab Write-up &bull; Kelvin Cancio</title>
+  <meta name="description" content="Methodology notes from the Hack The Box Academy Network Enumeration with Nmap module (flags and lab answers redacted)."/>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg"/>
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -149,16 +151,16 @@
 
     <main>
       <div class="callout">
-        <strong>Overview:</strong> These notes document real hands-on exercises from the <em>Network Enumeration with Nmap</em> module on Hack The Box Academy. The exercises cover operating system fingerprinting via TTL, service version detection, NSE scripting, banner grabbing, and firewall evasion using spoofed source ports.
+        <strong>Overview &amp; Disclaimer:</strong> These are personal study and methodology notes based on the <em>Network Enumeration with Nmap</em> module on Hack The Box Academy. The notes cover OS fingerprinting via ICMP TTL, service version detection, NSE scripting, banner grabbing, and firewall evasion using spoofed source ports. All lab flags, answers, and target IP addresses have been redacted in accordance with Hack The Box Academy&rsquo;s terms.
       </div>
 
       <h2>1. OS Identification Through ICMP TTL</h2>
       <p>
         Before launching heavy scans, a simple ping can reveal the target operating system family based on the default Time-To-Live (TTL) values returned in ICMP echo replies:
       </p>
-      <pre><code>$ ping -c 4 10.129.2.49
-PING 10.129.2.49 (10.129.2.49) 56(84) bytes of data.
-64 bytes from 10.129.2.49: icmp_seq=1 ttl=63 time=241 ms</code></pre>
+      <pre><code>$ ping -c 4 &lt;TARGET_IP&gt;
+PING &lt;TARGET_IP&gt; (&lt;TARGET_IP&gt;) 56(84) bytes of data.
+64 bytes from &lt;TARGET_IP&gt;: icmp_seq=1 ttl=63 time=241 ms</code></pre>
       <ul>
         <li><code>TTL ~ 64</code>: Linux / Unix systems (decremented by 1 hop &rarr; 63)</li>
         <li><code>TTL ~ 128</code>: Windows operating systems</li>
@@ -170,55 +172,55 @@ PING 10.129.2.49 (10.129.2.49) 56(84) bytes of data.
         Scanning all 65,535 TCP ports with timing template <code>-T4</code> for efficiency, saving output in all formats (<code>-oA</code>) for reporting:
       </p>
       <pre><code># Fast full-port sweep
-sudo nmap -p- -T4 10.129.2.49
+sudo nmap -p- -T4 &lt;TARGET_IP&gt;
 
 # Full scan with service versions exported to report files
-sudo nmap -p- -sV -T4 10.129.17.78 -oA target_report
+sudo nmap -p- -sV -T4 &lt;TARGET_IP&gt; -oA target_report
 grep "open" target_report.nmap</code></pre>
 
       <h2>3. Banner Grabbing &amp; Service Probing</h2>
       <p>
-        When Nmap detects non-standard open ports (such as port <code>31337</code>), direct socket communication with Netcat verifies the exact running service daemon and captures banners:
+        When Nmap detects non-standard open ports (such as a high TCP port), direct socket communication with Netcat verifies the running service daemon and captures its banner:
       </p>
-      <pre><code>$ nc -nv 10.129.17.78 31337
-(UNKNOWN) [10.129.17.78] 31337 (?) open
-220 HTB{pr0F7pDv3r510nb4nn3r}</code></pre>
-      <div class="flag-box">Banner Captured: ProFTPd version string flag retrieved.</div>
+      <pre><code>$ nc -nv &lt;TARGET_IP&gt; &lt;PORT&gt;
+(UNKNOWN) [&lt;TARGET_IP&gt;] &lt;PORT&gt; (?) open
+220 HTB{REDACTED}</code></pre>
+      <div class="flag-box">Result: Service banner captured via direct Netcat socket probe (lab flag redacted).</div>
 
       <h2>4. NSE Scripting: Default &amp; Discovery Categories</h2>
       <p>
-        Leveraging the Nmap Scripting Engine (NSE) allows automated vulnerability checks, sensitive endpoint discovery, and protocol interrogation:
+        Leveraging the Nmap Scripting Engine (NSE) allows automated service checks, endpoint discovery, and protocol interrogation:
       </p>
       <pre><code># Targeted scan running default and discovery script categories
-sudo nmap -p80,139,445,31337 --script="default,discovery" 10.129.17.78 -oA nse_flag_hunt</code></pre>
+sudo nmap -p80,139,445,&lt;PORT&gt; --script="default,discovery" &lt;TARGET_IP&gt; -oA nse_discovery</code></pre>
       <p>
-        On port 80, the discovery scripts flagged a sensitive <code>robots.txt</code> file:
+        On port 80, the discovery scripts surfaced an exposed <code>robots.txt</code> file containing a lab marker:
       </p>
-      <pre><code>$ curl http://10.129.17.78/robots.txt
+      <pre><code>$ curl http://&lt;TARGET_IP&gt;/robots.txt
 User-agent: *
 Allow: /
-HTB{873nniuc71bu6usbs1i96as6dsv26}</code></pre>
+HTB{REDACTED}</code></pre>
 
-      <h2>5. DNS Service Rotation &amp; UDP Version Query</h2>
+      <h2>5. DNS Service Enumeration &amp; UDP Version Query</h2>
       <p>
-        Querying DNS name servers often requires scanning UDP port 53. Using the <code>dns-nsid</code> script allows retrieving the name server identifier and BIND version:
+        Querying DNS name servers requires scanning UDP port 53. Running the <code>dns-nsid</code> script checks whether the server discloses its name server identifier or BIND version string:
       </p>
-      <pre><code>sudo nmap -sU -p53 -sV --script dns-nsid 10.129.17.101
+      <pre><code>sudo nmap -sU -p53 -sV --script dns-nsid &lt;TARGET_IP&gt;
 
 PORT   STATE SERVICE VERSION
 53/udp open  domain  (generic dns response: no error)
 | dns-nsid:
-|_  bind.version: HTB{GoTtgUnyze9Psw4vGjcuMpHRp}</code></pre>
+|_  bind.version: HTB{REDACTED}</code></pre>
 
       <h2>6. Firewall &amp; IDS/IPS Evasion: Spoofed Source Port</h2>
       <p>
-        Firewalls often permit traffic originating from trusted service ports (such as DNS source port 53 or NTP port 123) through stateful inspection misconfigurations. By forcing Nmap and Ncat to originate from port 53, filtered services became reachable:
+        Firewalls often permit traffic originating from trusted service ports (such as DNS source port 53 or NTP port 123) through stateless inspection misconfigurations. By forcing Nmap and Ncat to originate from port 53, filtered services became reachable:
       </p>
       <pre><code># Step 1: SYN scan with spoofed source port 53 and no ping
-sudo nmap -sS -Pn -n --disable-arp-ping --source-port 53 10.129.2.47
+sudo nmap -sS -Pn -n --disable-arp-ping --source-port 53 &lt;TARGET_IP&gt;
 
-# Step 2: Grab the banner from high port 50000 through source port 53
-sudo ncat 10.129.2.47 50000 -p 53</code></pre>
+# Step 2: Grab the banner from a filtered high port via source port 53
+sudo ncat &lt;TARGET_IP&gt; &lt;HIGH_PORT&gt; -p 53</code></pre>
 
       <div class="callout">
         <strong>Defensive Takeaway:</strong> Stateless firewall rules that blindly trust inbound traffic based on source port (e.g. <code>sport 53</code>) create severe security bypass vulnerabilities. Enterprise firewalls must enforce strict stateful inspection and deep packet inspection (DPI) rather than relying solely on source port numbers.

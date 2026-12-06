@@ -4,7 +4,22 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Kelvin Charles Cancio &mdash; Information Technology &amp; Cybersecurity</title>
-  <meta name="description" content="Personal website of Kelvin Charles Cancio — 3rd-year IT student, HTB CJCA &amp; 5x ITS certified, and aspiring cybersecurity analyst."/>
+  <meta name="description" content="Portfolio of Kelvin Charles Cancio — 3rd-year IT student, HTB CJCA &amp; 5x ITS certified, focused on defensive security, network infrastructure, and threat analysis."/>
+  <link rel="canonical" href="https://www.kelvincancio.com/"/>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg"/>
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="https://www.kelvincancio.com/"/>
+  <meta property="og:title" content="Kelvin Charles Cancio — Information Technology &amp; Cybersecurity"/>
+  <meta property="og:description" content="3rd-year IT student, HTB CJCA &amp; 5x ITS certified, focused on defensive security, network infrastructure, and threat analysis."/>
+  <meta property="og:image" content="https://www.kelvincancio.com/assets/og-preview.png"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Kelvin Charles Cancio — Information Technology &amp; Cybersecurity"/>
+  <meta name="twitter:description" content="3rd-year IT student, HTB CJCA &amp; 5x ITS certified, focused on defensive security, network infrastructure, and threat analysis."/>
+  <meta name="twitter:image" content="https://www.kelvincancio.com/assets/og-preview.png"/>
   
   <!-- Clean, warm humanist typography inspired by bespoke engineering sites -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -177,6 +192,40 @@
 
     .intro-links span.divider {
       color: var(--text-dim);
+    }
+
+    .intro-links a.btn-resume-inline {
+      background: var(--text-main);
+      color: var(--bg-page);
+      border: 1px solid var(--text-main);
+      padding: 6px 13px;
+      border-radius: 4px;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .intro-links a.btn-resume-inline:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .contact-email-link {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      background: var(--bg-page);
+      border: 1px solid var(--line);
+      padding: 8px 14px;
+      border-radius: 4px;
+      color: var(--text-main);
+      text-decoration: none;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .contact-email-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
     }
 
     /* Content Sections */
@@ -670,8 +719,9 @@
           <a href="#about">About</a>
           <a href="#credentials">Credentials</a>
           <a href="#competitions">Competitions</a>
-          <a href="#labs">Labs &amp; Projects</a>
+          <a href="#labs">Labs</a>
           <a href="#skills">Skills</a>
+          <a href="#education">Education</a>
           <a href="#contact">Contact</a>
         </nav>
       </div>
@@ -685,17 +735,18 @@
         </h1>
 
         <p class="intro-text">
-          Hi, I'm Kelvin. I am a 3rd-year <strong>Information Technology undergraduate</strong> (UPHSD Molino, 1.54 GWA) preparing for an early-career path in security operations (SOC) and defensive cyber analysis. Rather than relying on generic claims, I focus on practical competence: I hold the <strong>Hack The Box Certified Junior Cybersecurity Associate (CJCA)</strong> certification alongside <strong>5 verified ITS certifications</strong> hosted on Credly, placed <strong>5th out of 16 teams</strong> (Batch 2) at the 15th I.T. Skills Olympics Cybersecurity CTF, and document hands-on lab work from <strong>Hack The Box Academy</strong>.
+          Hi, I'm Kelvin &mdash; a 3rd-year <strong>Information Technology student</strong> preparing for an internship or entry-level role in security operations (SOC) and defensive security. I hold the <strong>Hack The Box CJCA</strong> certification alongside five verified ITS credentials, competed in the 15th I.T. Skills Olympics Cybersecurity CTF, and document my hands-on lab methodology below.
         </p>
 
         <div class="intro-links">
+          <a href="assets/Kelvin_Charles_Cancio_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-resume-inline">Resume (PDF) &rarr;</a>
           <a href="https://www.credly.com/users/kelvin-charles-cancio/badges/credly" target="_blank" rel="noopener noreferrer">Credly Badges &rarr;</a>
           <span class="divider">&bull;</span>
           <a href="https://www.linkedin.com/in/kelvin-charles-cancio-810674388" target="_blank" rel="noopener noreferrer">LinkedIn &rarr;</a>
           <span class="divider">&bull;</span>
           <a href="https://github.com/keyciee" target="_blank" rel="noopener noreferrer">GitHub &rarr;</a>
           <span class="divider">&bull;</span>
-          <span style="font-family: var(--font-mono); font-size: 13.5px; color: var(--text-muted);">canciokelvincharles@gmail.com</span>
+          <a href="mailto:canciokelvincharles@gmail.com" style="font-family: var(--font-mono); font-size: 13.5px;">canciokelvincharles@gmail.com</a>
         </div>
       </section>
 
@@ -886,37 +937,37 @@
       <section id="skills">
         <div class="section-head">
           <h2 class="section-title">Skills &amp; Technologies</h2>
-          <span class="section-meta">Core Stack</span>
+          <span class="section-meta">Backed by Certs &amp; Labs</span>
         </div>
 
         <div class="skills-columns">
           <div>
-            <h4 class="skill-col-heading">Defensive &amp; SOC</h4>
+            <h4 class="skill-col-heading">Defensive &amp; Operations</h4>
             <ul class="skill-items">
-              <li>SIEM Analysis (Splunk)</li>
-              <li>Sysmon &amp; Event Log Triage</li>
-              <li>MITRE ATT&amp;CK Mapping</li>
-              <li>Incident Response Basics</li>
+              <li>SIEM-Assisted Monitoring &amp; Log Analysis</li>
+              <li>Windows Endpoint &amp; WMI Triage</li>
+              <li>Vulnerability Identification &amp; Assessment</li>
+              <li>Incident Response Fundamentals</li>
             </ul>
           </div>
 
           <div>
-            <h4 class="skill-col-heading">Network &amp; Security</h4>
+            <h4 class="skill-col-heading">Network &amp; Reconnaissance</h4>
             <ul class="skill-items">
-              <li>Packet Analysis (Wireshark)</li>
-              <li>TCP/IP, Subnetting, DNS</li>
-              <li>Network Recon (Nmap)</li>
-              <li>Firewall &amp; ACL Rules</li>
+              <li>TCP/IP, Subnetting &amp; DNS</li>
+              <li>Network Recon &amp; NSE (Nmap, Netcat)</li>
+              <li>Network Traffic Analysis (Familiar)</li>
+              <li>Firewalls, Segmentation &amp; ACLs</li>
             </ul>
           </div>
 
           <div>
-            <h4 class="skill-col-heading">Systems &amp; Scripting</h4>
+            <h4 class="skill-col-heading">Systems &amp; Tooling</h4>
             <ul class="skill-items">
-              <li>Linux (Ubuntu, Kali)</li>
-              <li>Windows Server Administration</li>
-              <li>Python 3 (Automation)</li>
-              <li>Bash &amp; PowerShell Cmdlets</li>
+              <li>Linux CLI (Ubuntu, Kali) &amp; Bash</li>
+              <li>PowerShell &amp; ACL Auditing (icacls)</li>
+              <li>Service Enumeration (FTP, SSH, SMB)</li>
+              <li>Security Reporting &amp; Documentation</li>
             </ul>
           </div>
         </div>
@@ -934,7 +985,7 @@
           <span class="edu-year">2023 &mdash; Present (Year 3)</span>
         </div>
         <p class="edu-details">
-          University of Perpetual Help System DALTA &mdash; Molino Campus (GWA: 1.54). Specialization in Game Development. Coursework covers Information Assurance &amp; Security, Data Communications &amp; Networking, Operating Systems Administration, Database Management Systems, and Systems Analysis.
+          University of Perpetual Help System DALTA &mdash; Molino Campus (GWA: 1.54 &mdash; Philippine scale, 1.0 highest). Enrolled in the Game Development track while focusing independent study and certifications on defensive cybersecurity and network infrastructure. Coursework covers Information Assurance &amp; Security, Data Communications &amp; Networking, Operating Systems Administration, Database Management Systems, and Systems Analysis.
         </p>
       </section>
 
@@ -947,7 +998,7 @@
           </p>
 
           <div class="contact-action-row">
-            <span style="font-family: var(--font-mono); font-size: 14px; background: var(--bg-page); border: 1px solid var(--line); padding: 8px 14px; border-radius: 4px; color: var(--text-main); user-select: all;">canciokelvincharles@gmail.com</span>
+            <a href="mailto:canciokelvincharles@gmail.com" class="contact-email-link">canciokelvincharles@gmail.com</a>
             <button class="btn-copy" id="copyBtn" onclick="copyEmail()">
               Copy Email Address
             </button>
@@ -959,7 +1010,7 @@
     <!-- Footer -->
     <footer>
       <div>
-        &copy; <span id="year">2025</span> Kelvin Charles Cancio
+        &copy; <span id="year">2026</span> Kelvin Charles Cancio
       </div>
       <div class="footer-nav">
         <a href="#credentials">Credentials</a>

@@ -1,0 +1,12 @@
+# Local drafts, personal notes, and editable resume sources
+*.docx
+*.bak
+scratch.txt
+WRITEUPS.txt
+Performance Task*.txt
+notes/
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
