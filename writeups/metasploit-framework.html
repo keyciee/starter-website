@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Metasploit Framework Workflow &amp; Verification &mdash; Lab Write-up &bull; Kelvin Cancio</title>
+  <meta name="description" content="Methodology and defensive notes from the Hack The Box Academy Using the Metasploit Framework module covering msfconsole workflow, vulnerability checks, payloads, and session management."/>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg"/>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg-page: #FBF8F3;
+      --bg-card: #FFFFFF;
+      --text-main: #1F1C18;
+      --text-muted: #57524A;
+      --text-dim: #847C72;
+      --line: #E8E0D2;
+      --line-strong: #D5C9B5;
+      --accent: #B45309;
+      --accent-hover: #92400E;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-serif: 'Newsreader', Garamond, serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --max-width: 760px;
+    }
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      font-size: 15.5px;
+      line-height: 1.75;
+      padding: 0 20px 80px;
+    }
+    .wrapper { max-width: var(--max-width); margin: 0 auto; }
+    header {
+      padding: 40px 0 32px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 40px;
+    }
+    .back-link {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+    .back-link:hover { text-decoration: underline; }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(30px, 5vw, 40px);
+      font-weight: 500;
+      line-height: 1.2;
+      color: var(--text-main);
+      margin-bottom: 12px;
+    }
+    .meta-bar {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-dim);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    h2 {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 500;
+      margin: 36px 0 14px;
+      color: var(--text-main);
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 6px;
+    }
+    p { margin-bottom: 16px; color: var(--text-muted); }
+    ul, ol { margin-bottom: 18px; padding-left: 24px; color: var(--text-muted); }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: var(--text-main);
+    }
+    pre {
+      background: #181614;
+      color: #F5EFE6;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.6;
+      padding: 16px 20px;
+      border-radius: 6px;
+      overflow-x: auto;
+      margin: 14px 0 22px;
+      border: 1px solid #2B2621;
+    }
+    pre code { background: transparent; border: none; color: inherit; padding: 0; }
+    .callout {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      padding: 16px 20px;
+      border-radius: 4px;
+      margin: 20px 0;
+      font-size: 14.5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <header>
+      <a href="index.html" class="back-link">&larr; Back to CJCA Write-ups</a>
+      <h1>Metasploit Framework Workflow &amp; Verification</h1>
+      <div class="meta-bar">
+        <span>Track: Hack The Box Academy</span>
+        <span>&bull;</span>
+        <span>Focus: MSFconsole &bull; Vulnerability Checks &bull; Payloads &bull; Sessions</span>
+        <span>&bull;</span>
+        <span>Author: Kelvin Charles Cancio</span>
+      </div>
+    </header>
+
+    <main>
+      <div class="callout">
+        <strong>Overview &amp; Disclaimer:</strong> Personal study and methodology notes based on the <em>Using the Metasploit Framework</em> module on Hack The Box Academy. Covers structured <code>msfconsole</code> navigation, safe non-destructive vulnerability verification with <code>check</code>, target and payload compatibility, session management, and defensive detection lessons. All lab flags and target IP addresses have been redacted in accordance with Hack The Box Academy&rsquo;s terms.
+      </div>
+
+      <h2>1. Console Architecture &amp; Module Discovery</h2>
+      <p>
+        <code>msfconsole</code> is the primary command-line interface for the open-source Metasploit Framework. A disciplined assessment workflow always starts by identifying relevant auxiliary scanners or validation modules, reviewing module documentation (<code>info</code>), and verifying required parameters before running any check:
+      </p>
+      <pre><code># Launch Metasploit console quietly
+msfconsole -q
+
+# Search modules by CVE, service, or keyword
+msf &gt; search &lt;keyword_or_cve&gt;
+
+# Select a module and review its description, rank, and options
+msf &gt; use &lt;module_path_or_index&gt;
+msf &gt; info
+msf &gt; show options</code></pre>
+
+      <h2>2. Non-Destructive Vulnerability Verification</h2>
+      <p>
+        Many Metasploit modules support a built-in <code>check</code> command (often backed by an auxiliary scanner such as <code>auxiliary/scanner/smb/smb_ms17_010</code>) that tests whether a service version or protocol response indicates exposure &mdash; without triggering destabilizing actions:
+      </p>
+      <pre><code># Configure target scope and verify exposure safely first
+msf &gt; set RHOSTS &lt;TARGET_IP&gt;
+msf &gt; check
+[+] &lt;TARGET_IP&gt;:445 - Host is likely VULNERABLE to MS17-010!</code></pre>
+
+      <h2>3. Target Selection &amp; Payload Architecture</h2>
+      <p>
+        Understanding target environments (OS version, architecture, in-memory vs. dropper execution) and payload types is essential both for authorized validation and for blue-team detection engineering:
+      </p>
+      <ul>
+        <li><strong>Target Compatibility:</strong> Using <code>show targets</code> matches the module delivery mechanism (e.g., Windows PowerShell vs. Unix in-memory execution) to the target platform.</li>
+        <li><strong>Staged vs. Non-Staged Payloads:</strong> Staged payloads (such as <code>windows/meterpreter/reverse_tcp</code>) transmit a small stager before loading the full in-memory stage, whereas single payloads (such as <code>cmd/unix/reverse_bash</code>) execute self-contained command shells.</li>
+        <li><strong>Lab Validation Scenarios:</strong> Module labs demonstrated validating legacy Windows SMB exposure (MS17-010 on Windows Server 2016), misconfigured Apache Druid JavaScript execution (port 8888), and web file-manager exposure (elFinder) in isolated HTB ranges.</li>
+      </ul>
+
+      <h2>4. Managing Interactive Sessions</h2>
+      <p>
+        When validating post-access impact across multiple hosts, Metasploit tracks active Meterpreter and command-shell connections through a unified session manager:
+      </p>
+      <pre><code># List active sessions
+msf &gt; sessions -l
+
+# Interact with a specific session by ID
+msf &gt; sessions -i &lt;id&gt;
+
+# Inside Meterpreter, drop to a native system shell when needed
+meterpreter &gt; shell</code></pre>
+
+      <div class="callout">
+        <strong>Defensive &amp; SOC Takeaways:</strong>
+        <ol>
+          <li><strong>Retire Legacy Protocols &amp; Patch Critical CVEs:</strong> Disabling SMBv1 and maintaining patch baselines eliminates entire classes of wormable vulnerabilities like MS17-010.</li>
+          <li><strong>Restrict Internal Application Interfaces:</strong> Services like Apache Druid and web file connectors should never be exposed without strong authentication and network segmentation.</li>
+          <li><strong>Monitor Egress &amp; In-Memory Indicators:</strong> Outbound reverse connections on non-standard ports (e.g., TCP 4444), unexpected service creations on <code>ADMIN$</code>, and anomalous parent-child process trees (web server spawning <code>sh</code>/<code>bash</code>) are high-fidelity SOC detection signals.</li>
+        </ol>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

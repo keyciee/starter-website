@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Infrastructure Footprinting &amp; Service Enumeration &mdash; Lab Write-up &bull; Kelvin Cancio</title>
+  <meta name="description" content="Methodology and hardening notes from the Hack The Box Academy Footprinting module covering FTP, SMB, NFS, DNS, mail services, SNMP, databases, and remote administration."/>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg"/>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg-page: #FBF8F3;
+      --bg-card: #FFFFFF;
+      --text-main: #1F1C18;
+      --text-muted: #57524A;
+      --text-dim: #847C72;
+      --line: #E8E0D2;
+      --line-strong: #D5C9B5;
+      --accent: #B45309;
+      --accent-hover: #92400E;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-serif: 'Newsreader', Garamond, serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --max-width: 760px;
+    }
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      font-size: 15.5px;
+      line-height: 1.75;
+      padding: 0 20px 80px;
+    }
+    .wrapper { max-width: var(--max-width); margin: 0 auto; }
+    header {
+      padding: 40px 0 32px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 40px;
+    }
+    .back-link {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+    .back-link:hover { text-decoration: underline; }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(30px, 5vw, 40px);
+      font-weight: 500;
+      line-height: 1.2;
+      color: var(--text-main);
+      margin-bottom: 12px;
+    }
+    .meta-bar {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-dim);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    h2 {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 500;
+      margin: 36px 0 14px;
+      color: var(--text-main);
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 6px;
+    }
+    p { margin-bottom: 16px; color: var(--text-muted); }
+    ul, ol { margin-bottom: 18px; padding-left: 24px; color: var(--text-muted); }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: var(--text-main);
+    }
+    pre {
+      background: #181614;
+      color: #F5EFE6;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.6;
+      padding: 16px 20px;
+      border-radius: 6px;
+      overflow-x: auto;
+      margin: 14px 0 22px;
+      border: 1px solid #2B2621;
+    }
+    pre code { background: transparent; border: none; color: inherit; padding: 0; }
+    .callout {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      padding: 16px 20px;
+      border-radius: 4px;
+      margin: 20px 0;
+      font-size: 14.5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <header>
+      <a href="index.html" class="back-link">&larr; Back to CJCA Write-ups</a>
+      <h1>Infrastructure Footprinting &amp; Service Enumeration</h1>
+      <div class="meta-bar">
+        <span>Track: Hack The Box Academy</span>
+        <span>&bull;</span>
+        <span>Focus: SMB/RPC &bull; NFS &bull; DNS &bull; Mail &bull; SNMP &bull; Databases</span>
+        <span>&bull;</span>
+        <span>Author: Kelvin Charles Cancio</span>
+      </div>
+    </header>
+
+    <main>
+      <div class="callout">
+        <strong>Overview &amp; Disclaimer:</strong> Personal study and methodology notes based on the <em>Footprinting</em> module on Hack The Box Academy. Covers systematic protocol-level auditing across file shares, directory/DNS services, mail infrastructure, SNMP telemetry, relational databases, and remote management interfaces. All lab flags, credentials, hostnames, and target IP addresses have been redacted in accordance with Hack The Box Academy&rsquo;s terms.
+      </div>
+
+      <h2>1. File Services: FTP, SMB/RPC &amp; NFS</h2>
+      <p>
+        Misconfigured file services frequently expose internal configuration files, backups, or overly permissive shares. Auditing starts with service banners, guest/null-session checks, and exported mount lists:
+      </p>
+      <pre><code># Verify FTP banner and check for unauthenticated anonymous access
+ftp &lt;TARGET_IP&gt;
+
+# Enumerate SMB service version and guest-accessible shares
+nmap -p 139,445 -sV --script smb-os-discovery &lt;TARGET_IP&gt;
+smbclient -N -L //&lt;TARGET_IP&gt;/
+
+# Inspect domain metadata, share paths, and DACLs via RPC null session
+rpcclient -U "" -N &lt;TARGET_IP&gt;
+rpcclient $&gt; querydominfo
+rpcclient $&gt; netsharegetinfo &lt;SHARE_NAME&gt;
+
+# Discover and mount exposed NFS exports for read-permission review
+showmount -e &lt;TARGET_IP&gt;
+sudo mount -t nfs &lt;TARGET_IP&gt;:&lt;EXPORT_PATH&gt; /mnt/nfs -o nolock</code></pre>
+
+      <h2>2. DNS Zone &amp; Record Inspection</h2>
+      <p>
+        Auditing internal DNS servers verifies whether unauthorized AXFR zone transfers are permitted and reviews TXT/SPF records for infrastructure disclosure:
+      </p>
+      <pre><code># Identify authoritative name servers for the target domain
+dig ns &lt;TARGET_DOMAIN&gt; @&lt;TARGET_IP&gt;
+
+# Test whether unrestricted DNS zone transfer (AXFR) is enabled
+dig axfr @&lt;TARGET_IP&gt; &lt;INTERNAL_ZONE&gt;
+
+# Query specific host A records
+dig @&lt;TARGET_IP&gt; &lt;FQDN&gt; A</code></pre>
+
+      <h2>3. Mail Services: SMTP, IMAP &amp; POP3</h2>
+      <p>
+        Mail servers can disclose organization details through TLS certificates, banners, or legacy account-verification commands like SMTP <code>VRFY</code>:
+      </p>
+      <pre><code># Inspect TLS certificate subject fields (O, OU, CN, emailAddress) on IMAPS
+openssl s_client -connect &lt;TARGET_IP&gt;:993 2&gt;/dev/null | openssl x509 -noout -subject
+
+# Banner grab SMTP and check if VRFY user verification is enabled
+nc -nv &lt;TARGET_IP&gt; 25
+HELO &lt;TARGET_DOMAIN&gt;
+VRFY &lt;username&gt;
+
+# Review IMAP/POP3 capabilities and banner configuration
+nc -nv &lt;TARGET_IP&gt; 143
+nc -nv &lt;TARGET_IP&gt; 110</code></pre>
+
+      <h2>4. SNMP Community &amp; MIB Tree Auditing</h2>
+      <p>
+        SNMPv1/v2c relies on plaintext community strings. If default or guessable community strings remain active, walking the Management Information Base (MIB) exposes OS versions, admin contacts, running processes, and scheduled script arguments:
+      </p>
+      <pre><code># Check for common or weak SNMP community strings during an authorized audit
+onesixtyone -c &lt;community_wordlist&gt; &lt;TARGET_IP&gt;
+
+# Walk system and host-resources MIB trees
+snmpwalk -v2c -c &lt;COMMUNITY_STRING&gt; &lt;TARGET_IP&gt; 1.3.6.1.2.1.1</code></pre>
+
+      <h2>5. Database Services: MySQL, MSSQL &amp; Oracle TNS</h2>
+      <p>
+        Database ports exposed directly to internal segments should be audited for version disclosure, NTLM metadata leakage, and default or weak service credentials:
+      </p>
+      <pre><code># Identify MySQL version and test authorized database access
+nmap -sV -p 3306 -Pn &lt;TARGET_IP&gt;
+mysql -u &lt;user&gt; -p -h &lt;TARGET_IP&gt; --skip-ssl
+
+# Inspect MSSQL instance metadata and NTLM host details
+nmap -Pn -sV -p 1433 --script ms-sql-info,ms-sql-ntlm-info &lt;TARGET_IP&gt;
+
+# Connect to MSSQL with Windows authentication via Impacket
+impacket-mssqlclient &lt;user&gt;:&lt;password&gt;@&lt;TARGET_IP&gt; -windows-auth</code></pre>
+      <p>
+        In lab scenarios covering Oracle TNS (port 1521) and IPMI (UDP port 623), auditing also included verifying default credential exposure and testing whether out-of-band management interfaces permitted unauthenticated hash retrieval under IPMI 2.0 RAKP.
+      </p>
+
+      <h2>6. Remote Administration &amp; Host Service Verification</h2>
+      <p>
+        When auditing Windows hosts over WinRM (port 5985), built-in PowerShell networking cmdlets and <code>sqlcmd</code> confirm locally bound services (such as loopback-only SQL listeners) that are invisible to external port scans:
+      </p>
+      <pre><code># Establish an authorized WinRM session
+evil-winrm -i &lt;TARGET_IP&gt; -u &lt;user&gt; -p '&lt;password&gt;'
+
+# Correlate listening TCP ports with SQL service processes on the endpoint
+Get-NetTCPConnection -State Listen | Where-Object {
+  $_.OwningProcess -in (Get-Process *sql*).Id
+}</code></pre>
+
+      <div class="callout">
+        <strong>Defensive Takeaways:</strong>
+        <ol>
+          <li><strong>Eliminate Anonymous &amp; Null Access:</strong> Disable anonymous FTP, SMB guest shares, RPC null sessions, and overly broad NFS exports (<code>10.0.0.0/8</code>).</li>
+          <li><strong>Restrict DNS &amp; SNMP:</strong> Limit AXFR zone transfers strictly to authorized secondary DNS servers, and migrate SNMPv2c to authenticated, encrypted SNMPv3.</li>
+          <li><strong>Segment Management &amp; Database Ports:</strong> Isolate IPMI/BMC interfaces, WinRM, and database ports (3306, 1433, 1521) onto dedicated management VLANs with least-privilege credentials.</li>
+        </ol>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

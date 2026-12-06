@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>WordPress Security Assessment &amp; Hardening &mdash; Lab Write-up &bull; Kelvin Cancio</title>
+  <meta name="description" content="Methodology and hardening notes from the Hack The Box Academy WordPress security module covering WPScan, REST/XML-RPC auditing, directory indexing, and plugin risk review."/>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg"/>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg-page: #FBF8F3;
+      --bg-card: #FFFFFF;
+      --text-main: #1F1C18;
+      --text-muted: #57524A;
+      --text-dim: #847C72;
+      --line: #E8E0D2;
+      --line-strong: #D5C9B5;
+      --accent: #B45309;
+      --accent-hover: #92400E;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-serif: 'Newsreader', Garamond, serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --max-width: 760px;
+    }
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      font-size: 15.5px;
+      line-height: 1.75;
+      padding: 0 20px 80px;
+    }
+    .wrapper { max-width: var(--max-width); margin: 0 auto; }
+    header {
+      padding: 40px 0 32px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 40px;
+    }
+    .back-link {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+    .back-link:hover { text-decoration: underline; }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(30px, 5vw, 40px);
+      font-weight: 500;
+      line-height: 1.2;
+      color: var(--text-main);
+      margin-bottom: 12px;
+    }
+    .meta-bar {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-dim);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    h2 {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 500;
+      margin: 36px 0 14px;
+      color: var(--text-main);
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 6px;
+    }
+    p { margin-bottom: 16px; color: var(--text-muted); }
+    ul, ol { margin-bottom: 18px; padding-left: 24px; color: var(--text-muted); }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: var(--text-main);
+    }
+    pre {
+      background: #181614;
+      color: #F5EFE6;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.6;
+      padding: 16px 20px;
+      border-radius: 6px;
+      overflow-x: auto;
+      margin: 14px 0 22px;
+      border: 1px solid #2B2621;
+    }
+    pre code { background: transparent; border: none; color: inherit; padding: 0; }
+    .callout {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      padding: 16px 20px;
+      border-radius: 4px;
+      margin: 20px 0;
+      font-size: 14.5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <header>
+      <a href="index.html" class="back-link">&larr; Back to CJCA Write-ups</a>
+      <h1>WordPress Security Assessment &amp; Hardening</h1>
+      <div class="meta-bar">
+        <span>Track: Hack The Box Academy</span>
+        <span>&bull;</span>
+        <span>Focus: WPScan &bull; REST/XML-RPC &bull; Directory Indexing &bull; Plugin Risks</span>
+        <span>&bull;</span>
+        <span>Author: Kelvin Charles Cancio</span>
+      </div>
+    </header>
+
+    <main>
+      <div class="callout">
+        <strong>Overview &amp; Disclaimer:</strong> Personal study and methodology notes based on the <em>Hacking WordPress</em> module on Hack The Box Academy. Covers passive and active CMS fingerprinting, directory listing audits, user enumeration via REST APIs and author archives, XML-RPC attack-surface review, outdated plugin risk assessment, and administrative hardening. All lab flags, credentials, and target hosts have been redacted in accordance with Hack The Box Academy&rsquo;s terms.
+      </div>
+
+      <h2>1. Passive Fingerprinting &amp; Directory Indexing Checks</h2>
+      <p>
+        Before running automated scanners, inspecting HTML source references reveals installed themes, plugins, and version query strings. Checking common WordPress paths (<code>/wp-content/uploads/</code>, <code>/wp-content/plugins/</code>) verifies whether web server directory indexing is inadvertently enabled:
+      </p>
+      <pre><code># Identify referenced themes and plugins from the homepage HTML
+curl -s http://&lt;TARGET_HOST&gt;/ | grep -E "wp-content/(plugins|themes)"
+
+# Verify whether directory listing is exposed on upload or plugin folders
+curl -s http://&lt;TARGET_HOST&gt;/wp-content/uploads/ | grep -i "Index of"</code></pre>
+
+      <h2>2. Automated CMS Auditing with WPScan</h2>
+      <p>
+        <code>WPScan</code> automates core version identification, passive and aggressive plugin/theme version detection, user discovery, and configuration checks (exposed <code>readme.html</code>, external <code>wp-cron.php</code>, and XML-RPC status):
+      </p>
+      <pre><code># Enumerate installed plugins, themes, and users on an authorized target
+wpscan --url http://&lt;TARGET_HOST&gt;/ --enumerate p,t,u</code></pre>
+
+      <h2>3. User Enumeration &amp; REST API Exposure</h2>
+      <p>
+        Default WordPress deployments often expose valid usernames through author archive parameters (<code>/?author=N</code>) or the unauthenticated REST API endpoints (<code>/wp-json/wp/v2/users</code> and <code>/?rest_route=/wp/v2/users</code>):
+      </p>
+      <pre><code># Check REST API user endpoint (standard and fallback query-string route)
+curl -s "http://&lt;TARGET_HOST&gt;/wp-json/wp/v2/users" | python3 -m json.tool
+curl -s "http://&lt;TARGET_HOST&gt;/?rest_route=/wp/v2/users" | python3 -m json.tool
+
+# Check author archive disclosure
+curl -s "http://&lt;TARGET_HOST&gt;/?author=1" | grep -i "author"</code></pre>
+
+      <h2>4. XML-RPC Surface Review</h2>
+      <p>
+        When <code>xmlrpc.php</code> is left enabled, it exposes dozens of remote procedures &mdash; including <code>system.multicall</code>, which allows batching authentication requests and amplifies credential-stuffing and pingback abuse:
+      </p>
+      <pre><code># Audit enabled XML-RPC methods on the target instance
+curl -s -X POST \
+  -d '&lt;methodCall&gt;&lt;methodName&gt;system.listMethods&lt;/methodName&gt;&lt;params&gt;&lt;/params&gt;&lt;/methodCall&gt;' \
+  http://&lt;TARGET_HOST&gt;/xmlrpc.php | grep -c '&lt;value&gt;&lt;string&gt;'</code></pre>
+
+      <h2>5. Plugin Vulnerability &amp; Administrative Risk Analysis</h2>
+      <p>
+        Most real-world WordPress compromises stem from unmaintained third-party plugins and excessive administrative privileges rather than WordPress core itself. Lab exercises evaluated three high-impact risk categories:
+      </p>
+      <ul>
+        <li><strong>Local File Inclusion (LFI) in Plugins:</strong> Unsanitized file-path query parameters in outdated plugins (such as legacy newsletter or page-builder extensions) allow reading arbitrary local files on the web server (e.g., <code>/etc/passwd</code> or configuration files).</li>
+        <li><strong>Unauthenticated Export / File Download:</strong> Missing capability checks on administrative report endpoints allow unauthenticated users to download sensitive CSV user exports.</li>
+        <li><strong>Administrative Code Execution Surface:</strong> Compromised administrator accounts can modify theme files via the built-in Theme Editor or upload custom PHP plugins, escalating CMS access directly into underlying operating-system execution under the web service account (<code>www-data</code>).</li>
+      </ul>
+
+      <div class="callout">
+        <strong>Defensive Takeaways:</strong>
+        <ol>
+          <li><strong>Disable Directory Listing:</strong> Set <code>Options -Indexes</code> in Apache (or <code>autoindex off;</code> in Nginx) so uploaded files and plugin internals cannot be browsed.</li>
+          <li><strong>Disable XML-RPC &amp; Restrict REST Users:</strong> Block access to <code>xmlrpc.php</code> if unused, enforce strong passwords with MFA, and restrict unauthenticated user enumeration on <code>/wp-json/wp/v2/users</code>.</li>
+          <li><strong>Harden Admin Capabilities &amp; Patch Plugins:</strong> Define <code>DISALLOW_FILE_EDIT</code> and <code>DISALLOW_FILE_MODS</code> in <code>wp-config.php</code> for production sites, remove unused plugins, and enforce timely patching.</li>
+        </ol>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

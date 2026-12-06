@@ -187,12 +187,12 @@
       <div class="meta-bar">
         <span>Track: HTB Certified Junior Cybersecurity Associate (CJCA)</span>
         <span>&bull;</span>
-        <span>3 Module Write-ups</span>
+        <span>6 Module Write-ups</span>
         <span>&bull;</span>
         <span>Author: Kelvin Charles Cancio</span>
       </div>
       <p class="intro-desc">
-        Personal study and methodology notes based on guided lab exercises from the Hack The Box Academy CJCA career path, covering network reconnaissance, Windows endpoint triage, and penetration testing fundamentals. All lab flags, answers, and target details are redacted in compliance with HTB Academy&rsquo;s terms.
+        Personal study and methodology notes based on guided lab exercises from the Hack The Box Academy CJCA career path, covering network reconnaissance, infrastructure footprinting, Windows endpoint triage, WordPress security auditing, Metasploit workflows, and penetration testing fundamentals. All lab flags, answers, and target details are redacted in compliance with HTB Academy&rsquo;s terms.
       </p>
     </header>
 
@@ -218,7 +218,28 @@
         </div>
       </article>
 
-      <!-- Write-up 2: Windows Fundamentals -->
+      <!-- Write-up 2: Footprinting -->
+      <article class="lab-entry">
+        <div class="lab-header">
+          <h2 class="lab-title"><a href="footprinting.html">Infrastructure Footprinting &amp; Service Enumeration</a></h2>
+          <span class="lab-status-tag">HTB Academy &bull; Module Write-up</span>
+        </div>
+        <p class="lab-desc">
+          Protocol-level infrastructure auditing: FTP/SMB/RPC/NFS share and DACL enumeration, DNS zone transfer checks (<code>dig axfr</code>), mail server &amp; TLS inspection, SNMP MIB walking (<code>snmpwalk</code>, <code>onesixtyone</code>), MySQL/MSSQL/Oracle database auditing, and WinRM endpoint verification.
+        </p>
+        <div class="lab-footer">
+          <div class="lab-chips">
+            <span class="lab-chip">SMB &amp; RPC</span>
+            <span class="lab-chip">DNS &amp; SNMP</span>
+            <span class="lab-chip">NFS</span>
+            <span class="lab-chip">Impacket / SQL</span>
+            <span class="lab-chip">Evil-WinRM</span>
+          </div>
+          <a href="footprinting.html" class="lab-link">Read Full Write-up &rarr;</a>
+        </div>
+      </article>
+
+      <!-- Write-up 3: Windows Fundamentals -->
       <article class="lab-entry">
         <div class="lab-header">
           <h2 class="lab-title"><a href="windows-fundamentals.html">Windows Fundamentals &amp; System Triage</a></h2>
@@ -239,7 +260,49 @@
         </div>
       </article>
 
-      <!-- Write-up 3: Pentest in a Nutshell -->
+      <!-- Write-up 4: WordPress Security Assessment -->
+      <article class="lab-entry">
+        <div class="lab-header">
+          <h2 class="lab-title"><a href="wordpress-security-assessment.html">WordPress Security Assessment &amp; Hardening</a></h2>
+          <span class="lab-status-tag">HTB Academy &bull; Module Write-up</span>
+        </div>
+        <p class="lab-desc">
+          CMS security assessment methodology: passive source fingerprinting, directory indexing audits, automated plugin/theme/user enumeration with <code>WPScan</code>, REST API and <code>xmlrpc.php</code> exposure checks, plugin LFI risk analysis, and WordPress hardening controls.
+        </p>
+        <div class="lab-footer">
+          <div class="lab-chips">
+            <span class="lab-chip">WPScan</span>
+            <span class="lab-chip">cURL</span>
+            <span class="lab-chip">XML-RPC / REST</span>
+            <span class="lab-chip">Plugin LFI</span>
+            <span class="lab-chip">Hardening</span>
+          </div>
+          <a href="wordpress-security-assessment.html" class="lab-link">Read Full Write-up &rarr;</a>
+        </div>
+      </article>
+
+      <!-- Write-up 5: Metasploit Framework -->
+      <article class="lab-entry">
+        <div class="lab-header">
+          <h2 class="lab-title"><a href="metasploit-framework.html">Metasploit Framework Workflow &amp; Verification</a></h2>
+          <span class="lab-status-tag">HTB Academy &bull; Module Write-up</span>
+        </div>
+        <p class="lab-desc">
+          Structured <code>msfconsole</code> workflow: module discovery and documentation review, non-destructive vulnerability verification with <code>check</code> (MS17-010, Apache Druid), target/payload architecture, session management, and SOC detection indicators.
+        </p>
+        <div class="lab-footer">
+          <div class="lab-chips">
+            <span class="lab-chip">msfconsole</span>
+            <span class="lab-chip">MS17-010 Check</span>
+            <span class="lab-chip">Payloads</span>
+            <span class="lab-chip">Meterpreter</span>
+            <span class="lab-chip">SOC Detection</span>
+          </div>
+          <a href="metasploit-framework.html" class="lab-link">Read Full Write-up &rarr;</a>
+        </div>
+      </article>
+
+      <!-- Write-up 6: Pentest in a Nutshell -->
       <article class="lab-entry">
         <div class="lab-header">
           <h2 class="lab-title"><a href="pentest-in-a-nutshell.html">Penetration Testing in a Nutshell</a></h2>
